@@ -133,6 +133,22 @@
         "markdown",
         "json"
       ]
+    },
+    {
+      "name": "ai-research-daily",
+      "source": "./skills/ai-research-daily",
+      "description": "Fetch new research publications from Anthropic and OpenAI official channels, dedupe against seen.json, and emit Markdown or JSON for any agent to deliver.",
+      "category": "research",
+      "keywords": [
+        "anthropic",
+        "openai",
+        "research",
+        "papers",
+        "daily",
+        "digest",
+        "markdown",
+        "json"
+      ]
     }
   ]
 }
