@@ -41,6 +41,7 @@
     "./skills/biliup",
     "./skills/release-plugin",
     "./skills/github-ai-trending",
-    "./skills/hackernews-daily"
+    "./skills/hackernews-daily",
+    "./skills/ai-research-daily"
   ]
 }

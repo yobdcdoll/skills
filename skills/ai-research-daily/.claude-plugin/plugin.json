@@ -1,0 +1,24 @@
+{
+  "name": "ai-research-daily",
+  "version": "1.0.0",
+  "description": "Fetch new research publications from Anthropic and OpenAI official channels, dedupe against seen.json, and emit Markdown or JSON for any agent to deliver.",
+  "author": {
+    "name": "yobdcdoll",
+    "url": "https://github.com/yobdcdoll"
+  },
+  "homepage": "https://github.com/yobdcdoll/skills",
+  "repository": "https://github.com/yobdcdoll/skills",
+  "keywords": [
+    "anthropic",
+    "openai",
+    "research",
+    "papers",
+    "daily",
+    "digest",
+    "markdown",
+    "json"
+  ],
+  "skills": [
+    "./"
+  ]
+}

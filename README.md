@@ -11,6 +11,7 @@
 | `gen-knowledge-video` | 把任意知识点/技能点做成旁白、画面、字幕逐句对齐的教学视频；可选不可见个人水印 |
 | `github-ai-trending` | 抓取 GitHub Trending，过滤 AI 项目并按本期新增星排序，输出 Markdown/JSON（只取数，不发送） |
 | `hackernews-daily` | 抓取 Hacker News 今日/本周热门，可选中文解读，输出 Markdown/JSON（只取数，不发送） |
+| `ai-research-daily` | 抓取 Anthropic 与 OpenAI 官方研究渠道的最新发布，按时间窗口过滤并去重，输出 Markdown/JSON（只取数，不发送） |
 | `biliup` | 用 biliup CLI 登录、上传、查询和管理 B 站稿件；支持频控处理与 README 链接回填（需本机 biliup 与 B 站登录） |
 | `release-plugin` | 发布前检查、bump 版本、提交并推送 skill 改动（不负责更新已安装插件） |
 
@@ -19,7 +20,7 @@
 ```bash
 claude plugin marketplace add yobdcdoll/skills
 
-# 一次装齐七个技能（插件名前缀 yobdcdoll-skills:）
+# 一次装齐八个技能（插件名前缀 yobdcdoll-skills:）
 claude plugin install yobdcdoll-skills@skills
 
 # 或按需单独安装
@@ -28,6 +29,7 @@ claude plugin install update-github-hosts@skills
 claude plugin install gen-knowledge-video@skills
 claude plugin install github-ai-trending@skills
 claude plugin install hackernews-daily@skills
+claude plugin install ai-research-daily@skills
 claude plugin install biliup@skills
 claude plugin install release-plugin@skills
 ```
@@ -37,7 +39,7 @@ claude plugin install release-plugin@skills
 ```bash
 codex plugin marketplace add yobdcdoll/skills
 
-# 一次装齐七个技能
+# 一次装齐八个技能
 codex plugin add yobdcdoll-skills@skills
 
 # 或按需单独安装
@@ -46,6 +48,7 @@ codex plugin add update-github-hosts@skills
 codex plugin add gen-knowledge-video@skills
 codex plugin add github-ai-trending@skills
 codex plugin add hackernews-daily@skills
+codex plugin add ai-research-daily@skills
 codex plugin add biliup@skills
 codex plugin add release-plugin@skills
 ```
@@ -57,14 +60,14 @@ Cursor 从仓库根目录的 `.cursor-plugin/marketplace.json` 读取插件目�
 1. 打开 Cursor Dashboard 的 **Plugins & MCPs**。
 2. 在 **Team Marketplaces** 中选择 **Add Marketplace**。
 3. 使用 **Import from Repo**，填入 `https://github.com/yobdcdoll/skills`。
-4. 在 **Customize** 中安装 `yobdcdoll-skills`（一次装齐），或按需安装 `exam-clean`、`update-github-hosts`、`gen-knowledge-video`、`github-ai-trending`、`hackernews-daily`、`biliup`、`release-plugin`。
+4. 在 **Customize** 中安装 `yobdcdoll-skills`（一次装齐），或按需安装 `exam-clean`、`update-github-hosts`、`gen-knowledge-video`、`github-ai-trending`、`hackernews-daily`、`ai-research-daily`、`biliup`、`release-plugin`。
 
 Team marketplace 需要 Cursor Teams 或 Enterprise 套餐。公开分发可把同一仓库提交到
 [Cursor Marketplace](https://cursor.com/marketplace/publish)。
 
 ## 日报脚本
 
-`github-ai-trending` 和 `hackernews-daily` 两个技能里的脚本只负责抓取和整理数据，输出 Markdown 或 JSON，**不包含发送逻辑**；发到哪个渠道、发给谁，由 OpenClaw 或其他调用方决定。
+`github-ai-trending` 和 `hackernews-daily` 的取数脚本只负责抓取和整理数据，输出 Markdown 或 JSON，**不包含发送逻辑**；`github-ai-trending` 和 `ai-research-daily` 另带一个可选的飞书卡片发送脚本（不含任何个人信息/收件人 ID，需调用方传入）。发到哪个渠道、发给谁，由 OpenClaw 或其他调用方决定。
 
 ```bash
 # GitHub AI Trending
@@ -72,6 +75,9 @@ python3 skills/github-ai-trending/scripts/github_ai_trending_daily.py --format m
 
 # Hacker News
 python3 skills/hackernews-daily/scripts/hackernews_daily.py --format json --output /tmp/hn.json
+
+# AI Research Daily（Anthropic + OpenAI 官方研究渠道）
+python3 skills/ai-research-daily/scripts/ai_research_daily.py --lookback-days 7 --format markdown
 ```
 
 需要 AI 过滤/中文解读时，通过环境变量提供任意 OpenAI 兼容接口：

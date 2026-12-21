@@ -58,4 +58,31 @@ python3 scripts/github_ai_trending_daily.py --format json --output /tmp/trending
 
 ## 发送
 
-脚本不发送任何消息。调用方读取 stdout 后，用 OpenClaw 的 channel、飞书、Slack 或其他方式发送。收件人、app secret、cookie 都不要写进脚本或技能文件。
+`scripts/github_ai_trending_daily.py` 不发送任何消息。`scripts/send_trending_card.py` 是可选发送脚本：只做渲染和调用本机已有的投递工具，**不含任何个人信息、open_id、bot 名称、密钥或本机路径**，收件人与通道都由调用方提供。支持两种通道：
+
+```bash
+# 预览（lark 通道输出卡片 JSON，orca 通道输出 Markdown）
+python3 scripts/send_trending_card.py card.json --dry-run
+
+# 通过 lark-cli 发送飞书互动卡片（需收件人 open_id）
+python3 scripts/send_trending_card.py card.json --user-id ou_xxx --lark-bin /path/to/lark-cli
+# 也可用环境变量 FEISHU_USER_OPEN_ID / LARK_CLI_BIN
+
+# 通过 Orca bot 的飞书连接器私聊发送 Markdown 摘要
+python3 scripts/send_trending_card.py card.json --orca-bot <bot-name>
+# 也可用环境变量 ORCA_BOT_NAME；内部调用 orca bot post --bot <name> --to owner
+```
+
+card.json 格式：
+
+```json
+{
+  "date": "YYYY-MM-DD",
+  "new_count": 0,
+  "meta": "数据来自 github.com/trending · 仅 AI/ML 相关",
+  "today": [{"name": "owner/repo", "url": "https://github.com/owner/repo", "stars": "18,170", "added": "1,234", "desc": "...", "why": "...", "is_new": true}],
+  "weekly": []
+}
+```
+
+收件人、app secret、cookie 都不要写进脚本或技能文件；个人默认值请放在调用方或本机 wrapper 里。
