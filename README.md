@@ -24,7 +24,7 @@
 
 | Agent | 用途 | 预载 skills | 记忆 |
 | --- | --- | --- | --- |
-| `social-media-ops` | 把本地视频发布到 B 站、小红书、抖音中的一个或多个平台；发布前审核自查、封面、标签/话题、AI 内容声明、发布后状态核验 | `biliup`、`publish-xhs`、`publish-douyin` | 项目级 `.claude/agent-memory/social-media-ops/`（仅平台经验与踩坑）；发布台账在用户目录 `~/.claude/social-media-ops/publish-ledger.tsv` |
+| `social-media-ops` | 自媒体视频运营：排期与时段建议、发布执行（B 站 / 小红书 / 抖音）、审核自查、封面、标签/话题、AI 内容声明、发布后数据复盘 | `biliup`、`publish-xhs`、`publish-douyin` | 项目级 `.claude/agent-memory/social-media-ops/`（仅平台经验与踩坑）；发布台账在用户目录 `~/.claude/social-media-ops/publish-ledger.tsv` |
 
 ## Claude Code
 

@@ -2,7 +2,7 @@
 name: biliup
 description: 用 biliup CLI 完成 B 站登录、上传、追加上传、查询、评论、下载、合集管理和 WebUI/Fleet 服务。用户要求发布视频到 B 站、查看审核/转码状态、列出稿件、管理合集，或处理投稿频控时使用。
 metadata:
-  version: 1.1.2
+  version: 1.1.3
 ---
 
 # biliup：B 站投稿与稿件管理
@@ -112,7 +112,7 @@ COOKIE="${BILIUP_COOKIE:-cookies.json}"
 | `--desc` | 简介 | 2–4 句；不写源码路径、不写夸大宣传 |
 | `--tag` | 标签 | ASCII 逗号分隔；6–10 个；包含领域必备标签 |
 | `--cover` | 封面 | 16:9 JPG/PNG，建议 1920×1080，< 2 MB |
-| `--dtime` | 定时发布 | 距提交 > 4 小时，10 位时间戳 |
+| `--dtime` | 定时发布 | biliup 要求距提交 > 4 小时，10 位时间戳；网页端约 5 分钟–15 天（以页面为准）。定时不跳过审核/转码，到点未过审会顺延 |
 | `--submit` | 提交接口 | `app`（默认）/ `web` / `b-cut-android` |
 | `--is-only-self` | 仅自己可见 | 取值以当前版本 `--help` 为准；未验证前不要假设是布尔开关 |
 | `--extra-fields` | 自定义提交参数（JSON 字符串，平铺进投稿请求） | 用来传 `creation_statement` 等未单独暴露的字段；不要放已有专用参数 |
