@@ -4,15 +4,15 @@
     "name": "yobdcdoll"
   },
   "metadata": {
-    "description": "Reusable agent skills for exam restoration, GitHub network diagnostics, knowledge-point explainer videos, AI trending and Hacker News digests, Bilibili/Xiaohongshu/Douyin publishing, and plugin releases.",
-    "version": "2.6.1"
+    "description": "Reusable agent skills for exam restoration, knowledge-point explainer videos, AI trending and Hacker News digests, Bilibili/Xiaohongshu/Douyin publishing, and plugin releases.",
+    "version": "2.7.0"
   },
   "plugins": [
     {
       "name": "yobdcdoll-skills",
       "source": "./",
-      "description": "All twelve skills bundled: exam restoration, GitHub IP diagnostics, knowledge-point explainer videos, AI trending digests, Hacker News digests, Bilibili publishing, Xiaohongshu publishing, Douyin publishing, and one-command plugin releases.",
-      "version": "2.6.1",
+      "description": "All eleven skills bundled: exam restoration, knowledge-point explainer videos, AI trending digests, Hacker News digests, Bilibili publishing, Xiaohongshu publishing, Douyin publishing, and one-command plugin releases.",
+      "version": "2.7.0",
       "author": {
         "name": "yobdcdoll"
       },
@@ -23,8 +23,6 @@
         "ocr",
         "pdf",
         "github",
-        "hosts",
-        "dns",
         "video",
         "teaching",
         "explainer",
@@ -67,23 +65,6 @@
         "ocr",
         "pdf",
         "image-processing"
-      ]
-    },
-    {
-      "name": "update-github-hosts",
-      "source": "./skills/update-github-hosts",
-      "description": "Diagnose, update, and verify GitHub IP mappings in macOS /etc/hosts.",
-      "version": "1.1.0",
-      "author": {
-        "name": "yobdcdoll"
-      },
-      "repository": "https://github.com/yobdcdoll/skills",
-      "keywords": [
-        "github",
-        "hosts",
-        "dns",
-        "macos",
-        "networking"
       ]
     },
     {

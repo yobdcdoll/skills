@@ -7,7 +7,6 @@
 | Skill | 用途 |
 | --- | --- |
 | `exam-clean` | 把试卷/作业照片还原成干净、可打印的空白卷 PDF |
-| `update-github-hosts` | 在 macOS 上发现、验证并安全更新 `/etc/hosts` 中的 GitHub IP |
 | `gen-knowledge-video` | 把任意知识点/技能点做成旁白、画面、字幕逐句对齐的教学视频；可选不可见个人水印 |
 | `github-ai-trending` | 抓取 GitHub Trending，过滤 AI 项目并按本期新增星排序，输出 Markdown/JSON（只取数，不发送） |
 | `hackernews-daily` | 抓取 Hacker News 今日/本周热门，可选中文解读，输出 Markdown/JSON（只取数，不发送） |
@@ -24,12 +23,11 @@
 ```bash
 claude plugin marketplace add yobdcdoll/skills
 
-# 一次装齐十二个技能（插件名前缀 yobdcdoll-skills:）
+# 一次装齐十一个技能（插件名前缀 yobdcdoll-skills:）
 claude plugin install yobdcdoll-skills@skills
 
 # 或按需单独安装
 claude plugin install exam-clean@skills
-claude plugin install update-github-hosts@skills
 claude plugin install gen-knowledge-video@skills
 claude plugin install github-ai-trending@skills
 claude plugin install hackernews-daily@skills
@@ -47,12 +45,11 @@ claude plugin install ffmpeg-media@skills
 ```bash
 codex plugin marketplace add yobdcdoll/skills
 
-# 一次装齐十二个技能
+# 一次装齐十一个技能
 codex plugin add yobdcdoll-skills@skills
 
 # 或按需单独安装
 codex plugin add exam-clean@skills
-codex plugin add update-github-hosts@skills
 codex plugin add gen-knowledge-video@skills
 codex plugin add github-ai-trending@skills
 codex plugin add hackernews-daily@skills
@@ -72,7 +69,6 @@ Cursor 从仓库根目录的 `.cursor-plugin/marketplace.json` 读取插件目�
 1. 打开 Cursor Dashboard 的 **Plugins & MCPs**。
 2. 在 **Team Marketplaces** 中选择 **Add Marketplace**。
 3. 使用 **Import from Repo**，填入 `https://github.com/yobdcdoll/skills`。
-4. 在 **Customize** 中安装 `yobdcdoll-skills`（一次装齐），或按需安装 `exam-clean`、`update-github-hosts`、`gen-knowledge-video`、`github-ai-trending`、`hackernews-daily`、`ai-research-daily`、`biliup`、`release-plugin`、`publish-xhs`、`publish-douyin`、`youtube-download`、`ffmpeg-media`。
 
 Team marketplace 需要 Cursor Teams 或 Enterprise 套餐。公开分发可把同一仓库提交到
 [Cursor Marketplace](https://cursor.com/marketplace/publish)。

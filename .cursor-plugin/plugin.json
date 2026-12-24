@@ -1,7 +1,7 @@
 {
   "name": "yobdcdoll-skills",
-  "version": "2.6.1",
-  "description": "Reusable agent skills for exam restoration, GitHub network diagnostics, knowledge-point explainer videos, AI trending and Hacker News digests, Bilibili/Xiaohongshu/Douyin publishing, and plugin releases.",
+  "version": "2.7.0",
+  "description": "Reusable agent skills for exam restoration, knowledge-point explainer videos, AI trending and Hacker News digests, Bilibili/Xiaohongshu/Douyin publishing, and plugin releases.",
   "author": {
     "name": "yobdcdoll"
   },
@@ -13,8 +13,6 @@
     "ocr",
     "pdf",
     "github",
-    "hosts",
-    "dns",
     "video",
     "teaching",
     "explainer",
@@ -47,7 +45,6 @@
   "skills": [
     "./skills/exam-clean",
     "./skills/gen-knowledge-video",
-    "./skills/update-github-hosts",
     "./skills/biliup",
     "./skills/release-plugin",
     "./skills/github-ai-trending",
