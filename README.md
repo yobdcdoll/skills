@@ -18,6 +18,14 @@
 | `ffmpeg-media` | 用 ffmpeg/ffprobe 对任意来源的视频/音频文件做后处理：合并音视频轨、remux、裁剪、转码、烧字幕、抽音频与校验 |
 | `release-plugin` | 发布前检查、bump 版本、提交并推送 skill 改动（不负责更新已安装插件） |
 
+## Agents
+
+`agents/` 下是与 skills 配套的专用 agent 定义（Claude Code 子 agent，独立上下文）：
+
+| Agent | 用途 | 预载 skills | 记忆 |
+| --- | --- | --- | --- |
+| `social-media-ops` | 把本地视频发布到 B 站、小红书、抖音中的一个或多个平台；发布前审核自查、封面、标签/话题、AI 内容声明、发布后状态核验 | `biliup`、`publish-xhs`、`publish-douyin` | 项目级 `.claude/agent-memory/social-media-ops/` |
+
 ## Claude Code
 
 ```bash

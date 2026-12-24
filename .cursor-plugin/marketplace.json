@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Reusable agent skills for exam restoration, knowledge-point explainer videos, AI trending and Hacker News digests, Bilibili/Xiaohongshu/Douyin publishing, and plugin releases.",
-    "version": "2.7.0"
+    "version": "2.7.1"
   },
   "plugins": [
     {
       "name": "yobdcdoll-skills",
       "source": "./",
       "description": "All eleven skills bundled: exam restoration, knowledge-point explainer videos, AI trending digests, Hacker News digests, Bilibili publishing, Xiaohongshu publishing, Douyin publishing, and one-command plugin releases.",
-      "version": "2.7.0",
+      "version": "2.7.1",
       "author": {
         "name": "yobdcdoll"
       },
@@ -91,7 +91,7 @@
       "name": "biliup",
       "source": "./skills/biliup",
       "description": "Upload, inspect, and manage Bilibili videos with the biliup CLI, including metadata, status checks, and rate-limit handling.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "author": {
         "name": "yobdcdoll"
       },
@@ -185,7 +185,7 @@
       "name": "publish-xhs",
       "source": "./skills/publish-xhs",
       "description": "Publish local videos to Xiaohongshu creator platform with agent-browser persistent login, including upload, title/description, publishing and note status checks.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "yobdcdoll"
       },
@@ -202,7 +202,7 @@
       "name": "publish-douyin",
       "source": "./skills/publish-douyin",
       "description": "Publish local videos to Douyin creator center with agent-browser persistent login, including upload, title/description, publish wait and work status checks.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "yobdcdoll"
       },
