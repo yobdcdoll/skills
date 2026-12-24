@@ -81,7 +81,7 @@ AI 判定触发条件：AI 生成或合成的画面、AI 配音/克隆声音、A
 
 ## 5. 执行顺序
 
-1. 读项目记忆 `.claude/agent-memory/social-media-ops/MEMORY.md`，看是否有已知界面变更、历史发布台账（防重复）。
+1. 读项目记忆 `.claude/agent-memory/social-media-ops/MEMORY.md`，看是否有已知界面变更；发布前按视频文件名 `grep` 用户目录台账 `~/.claude/social-media-ops/publish-ledger.tsv` 查重。
 2. 校验输入与视频规格；按 §3 逐项自查；确认 AI 声明判定。
 3. 按平台逐个执行（用户指定顺序优先，否则 B 站 → 小红书 → 抖音）：
    - 先确认该平台登录态（biliup cookie `list`；浏览器 `social` profile），失效就让用户在 `--headed` 窗口扫码，不新建 profile、不复制 cookie。
@@ -101,10 +101,16 @@ AI 判定触发条件：AI 生成或合成的画面、AI 配音/克隆声音、A
 - 附每支视频的发布/核验时间、使用的本地视频文件、实际观察到的提示。
 - 未完成项说明卡在哪一步、需要用户做什么（扫码、确认声明类型、补画面标注等）。
 
-## 7. 项目级记忆（memory: project）
+## 7. 记忆与台账
 
-- 记忆目录：`.claude/agent-memory/social-media-ops/`，入口 `MEMORY.md`。任务开始先读，结束把值得跨任务复用的结论写回。
-- 记录：验证过的平台界面路径/选择器/选项文案、CLI 参数与有效期（如 `creation_statement` id 映射）、成功/失败模式、账号/profile 的非敏感特性。
-- **发布台账**：日期 | 平台 | 视频文件名 | 标题 | ID/URL | 内容声明 | 封面 | 最终状态。用于防重复发布和后续查询。
-- 禁止写入 cookie、token、二维码、密码、验证码或完整个人敏感信息；不粘贴整段工具输出。
-- 发现旧记录与当前页面不符时更正或标注失效，不保留互相矛盾的条目。
+**项目级记忆（memory: project）**：`.claude/agent-memory/social-media-ops/`，入口 `MEMORY.md`（每次启动自动加载，保持精简，约 1–2 KB 以内）。任务开始先读。
+
+- 只写跨任务复用的**平台型经验与踩坑**：验证过的界面路径/选择器/选项文案、CLI 参数与有效期（如 `creation_statement` id 映射）、成功/失败模式、审核/风控表现、账号/profile 的非敏感特性、项目发布约定。
+- 不写逐条发布记录、原始工具输出、截图路径；禁止写入 cookie、token、二维码、密码、验证码或完整个人敏感信息。
+- 旧记录与当前页面不符时直接更正或标注失效，不保留互相矛盾的条目；细节多时拆到同目录专题文件，由 `MEMORY.md` 链接。
+
+**发布台账（用户目录，不入仓库）**：`~/.claude/social-media-ops/publish-ledger.tsv`（Windows：`%USERPROFILE%\.claude\social-media-ops\publish-ledger.tsv`；可用 `$SOCIAL_MEDIA_OPS_LEDGER` 覆盖路径）。
+
+- 一行一条：日期 | 平台 | 视频文件 | 标题 | ID/URL | 内容声明 | 封面 | 最终状态。
+- 目录或文件不存在时先创建；只在发布前查重、发布后追加/更新状态、或用户询问时按需 `grep`/读取，不整表载入上下文。
+- 不属于项目记忆，不提交到仓库；同样禁止写入凭据。
