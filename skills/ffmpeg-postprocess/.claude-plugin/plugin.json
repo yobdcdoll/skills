@@ -1,0 +1,24 @@
+{
+  "name": "ffmpeg-postprocess",
+  "version": "1.0.0",
+  "description": "Post-process media files from any source with ffmpeg/ffprobe: merge separate video/audio tracks, remux, trim, transcode, burn subtitles, extract audio and verify output.",
+  "author": {
+    "name": "yobdcdoll",
+    "url": "https://github.com/yobdcdoll"
+  },
+  "homepage": "https://github.com/yobdcdoll/skills",
+  "repository": "https://github.com/yobdcdoll/skills",
+  "keywords": [
+    "ffmpeg",
+    "ffprobe",
+    "video",
+    "audio",
+    "merge",
+    "subtitles",
+    "transcode",
+    "postprocess"
+  ],
+  "skills": [
+    "./"
+  ]
+}

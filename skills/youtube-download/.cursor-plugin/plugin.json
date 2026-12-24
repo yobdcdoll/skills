@@ -1,10 +1,23 @@
 {
   "name": "youtube-download",
-  "version": "1.0.0",
-  "description": "Download YouTube videos, automatic captions and metadata with yt-dlp and ffmpeg, including DASH merge, resume, proxy and bot-check handling.",
-  "author": { "name": "yobdcdoll", "url": "https://github.com/yobdcdoll" },
+  "version": "1.1.0",
+  "description": "Download YouTube video/audio tracks, automatic captions and metadata with yt-dlp, including bot-check handling, proxy and resume; no ffmpeg post-processing.",
+  "author": {
+    "name": "yobdcdoll",
+    "url": "https://github.com/yobdcdoll"
+  },
   "homepage": "https://github.com/yobdcdoll/skills",
   "repository": "https://github.com/yobdcdoll/skills",
-  "keywords": ["youtube", "yt-dlp", "ffmpeg", "download", "video", "subtitles", "metadata"],
-  "skills": ["./"]
+  "keywords": [
+    "youtube",
+    "yt-dlp",
+    "ffmpeg",
+    "download",
+    "video",
+    "subtitles",
+    "metadata"
+  ],
+  "skills": [
+    "./"
+  ]
 }

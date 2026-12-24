@@ -1,6 +1,6 @@
 {
   "name": "yobdcdoll-skills",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "description": "Reusable agent skills for exam restoration, GitHub network diagnostics, knowledge-point explainer videos, AI trending and Hacker News digests, Bilibili/Xiaohongshu/Douyin publishing, and plugin releases.",
   "author": {
     "name": "yobdcdoll",
@@ -39,7 +39,11 @@
     "youtube",
     "yt-dlp",
     "download",
-    "ffmpeg"
+    "ffmpeg",
+    "ffprobe",
+    "postprocess",
+    "merge",
+    "transcode"
   ],
   "skills": [
     "./skills/exam-clean",
@@ -52,6 +56,7 @@
     "./skills/ai-research-daily",
     "./skills/publish-xhs",
     "./skills/publish-douyin",
-    "./skills/youtube-download"
+    "./skills/youtube-download",
+    "./skills/ffmpeg-postprocess"
   ]
 }

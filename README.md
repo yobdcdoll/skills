@@ -15,7 +15,8 @@
 | `biliup` | 用 biliup CLI 登录、上传、查询和管理 B 站稿件；支持频控处理与 README 链接回填（需本机 biliup 与 B 站登录） |
 | `publish-xhs` | 用 agent-browser 持久登录 profile 发布视频笔记到小红书创作服务平台，含上传、标题/正文、状态核验 |
 | `publish-douyin` | 用 agent-browser 持久登录 profile 发布视频到抖音创作者中心，含上传、标题/描述、等待发布完成与状态核验 |
-| `youtube-download` | 用 yt-dlp + ffmpeg 下载 YouTube 视频、自动字幕和元数据；支持 1080p DASH 合并、断点续传、代理与 bot-check 处理 |
+| `youtube-download` | 用 yt-dlp 下载 YouTube 视频轨/音频轨、自动字幕和元数据（含代理、bot-check、断点续传）；不做合并/转码 |
+| `ffmpeg-postprocess` | 用 ffmpeg/ffprobe 对任意来源的视频/音频文件做后处理：合并音视频轨、remux、裁剪、转码、烧字幕、抽音频与校验 |
 | `release-plugin` | 发布前检查、bump 版本、提交并推送 skill 改动（不负责更新已安装插件） |
 
 ## Claude Code
@@ -23,7 +24,7 @@
 ```bash
 claude plugin marketplace add yobdcdoll/skills
 
-# 一次装齐十一个技能（插件名前缀 yobdcdoll-skills:）
+# 一次装齐十二个技能（插件名前缀 yobdcdoll-skills:）
 claude plugin install yobdcdoll-skills@skills
 
 # 或按需单独安装
@@ -38,6 +39,7 @@ claude plugin install release-plugin@skills
 claude plugin install publish-xhs@skills
 claude plugin install publish-douyin@skills
 claude plugin install youtube-download@skills
+claude plugin install ffmpeg-postprocess@skills
 ```
 
 ## Codex
@@ -45,7 +47,7 @@ claude plugin install youtube-download@skills
 ```bash
 codex plugin marketplace add yobdcdoll/skills
 
-# 一次装齐十一个技能
+# 一次装齐十二个技能
 codex plugin add yobdcdoll-skills@skills
 
 # 或按需单独安装
@@ -60,6 +62,7 @@ codex plugin add release-plugin@skills
 codex plugin add publish-xhs@skills
 codex plugin add publish-douyin@skills
 codex plugin add youtube-download@skills
+codex plugin add ffmpeg-postprocess@skills
 ```
 
 ## Cursor
@@ -69,7 +72,7 @@ Cursor 从仓库根目录的 `.cursor-plugin/marketplace.json` 读取插件目�
 1. 打开 Cursor Dashboard 的 **Plugins & MCPs**。
 2. 在 **Team Marketplaces** 中选择 **Add Marketplace**。
 3. 使用 **Import from Repo**，填入 `https://github.com/yobdcdoll/skills`。
-4. 在 **Customize** 中安装 `yobdcdoll-skills`（一次装齐），或按需安装 `exam-clean`、`update-github-hosts`、`gen-knowledge-video`、`github-ai-trending`、`hackernews-daily`、`ai-research-daily`、`biliup`、`release-plugin`、`publish-xhs`、`publish-douyin`、`youtube-download`。
+4. 在 **Customize** 中安装 `yobdcdoll-skills`（一次装齐），或按需安装 `exam-clean`、`update-github-hosts`、`gen-knowledge-video`、`github-ai-trending`、`hackernews-daily`、`ai-research-daily`、`biliup`、`release-plugin`、`publish-xhs`、`publish-douyin`、`youtube-download`、`ffmpeg-postprocess`。
 
 Team marketplace 需要 Cursor Teams 或 Enterprise 套餐。公开分发可把同一仓库提交到
 [Cursor Marketplace](https://cursor.com/marketplace/publish)。

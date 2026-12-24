@@ -9,7 +9,7 @@
     {
       "name": "yobdcdoll-skills",
       "source": "./",
-      "description": "All eleven skills bundled: exam restoration, GitHub IP diagnostics, knowledge-point explainer videos, AI trending digests, Hacker News digests, Bilibili publishing, Xiaohongshu publishing, Douyin publishing, and one-command plugin releases.",
+      "description": "All twelve skills bundled: exam restoration, GitHub IP diagnostics, knowledge-point explainer videos, AI trending digests, Hacker News digests, Bilibili publishing, Xiaohongshu publishing, Douyin publishing, and one-command plugin releases.",
       "category": "productivity",
       "keywords": [
         "education",
@@ -39,7 +39,11 @@
         "youtube",
         "yt-dlp",
         "download",
-        "ffmpeg"
+        "ffmpeg",
+        "ffprobe",
+        "postprocess",
+        "merge",
+        "transcode"
       ]
     },
     {
@@ -186,7 +190,7 @@
     {
       "name": "youtube-download",
       "source": "./skills/youtube-download",
-      "description": "Download YouTube videos, automatic captions and metadata with yt-dlp and ffmpeg, including DASH merge, resume, proxy and bot-check handling.",
+      "description": "Download YouTube video/audio tracks, automatic captions and metadata with yt-dlp, including bot-check handling, proxy and resume; no ffmpeg post-processing.",
       "category": "productivity",
       "keywords": [
         "youtube",
@@ -196,6 +200,22 @@
         "video",
         "subtitles",
         "metadata"
+      ]
+    },
+    {
+      "name": "ffmpeg-postprocess",
+      "source": "./skills/ffmpeg-postprocess",
+      "description": "Post-process media files from any source with ffmpeg/ffprobe: merge separate video/audio tracks, remux, trim, transcode, burn subtitles, extract audio and verify output.",
+      "category": "productivity",
+      "keywords": [
+        "ffmpeg",
+        "ffprobe",
+        "video",
+        "audio",
+        "merge",
+        "subtitles",
+        "transcode",
+        "postprocess"
       ]
     }
   ]
