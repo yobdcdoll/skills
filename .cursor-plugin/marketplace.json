@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Reusable agent skills for exam restoration, GitHub network diagnostics, knowledge-point explainer videos, AI trending and Hacker News digests, Bilibili/Xiaohongshu/Douyin publishing, and plugin releases.",
-    "version": "2.6.0"
+    "version": "2.6.1"
   },
   "plugins": [
     {
       "name": "yobdcdoll-skills",
       "source": "./",
       "description": "All twelve skills bundled: exam restoration, GitHub IP diagnostics, knowledge-point explainer videos, AI trending digests, Hacker News digests, Bilibili publishing, Xiaohongshu publishing, Douyin publishing, and one-command plugin releases.",
-      "version": "2.6.0",
+      "version": "2.6.1",
       "author": {
         "name": "yobdcdoll"
       },
@@ -254,8 +254,8 @@
       ]
     },
     {
-      "name": "ffmpeg-postprocess",
-      "source": "./skills/ffmpeg-postprocess",
+      "name": "ffmpeg-media",
+      "source": "./skills/ffmpeg-media",
       "description": "Post-process media files from any source with ffmpeg/ffprobe: merge separate video/audio tracks, remux, trim, transcode, burn subtitles, extract audio and verify output.",
       "version": "1.0.0",
       "author": {

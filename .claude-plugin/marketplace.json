@@ -203,8 +203,8 @@
       ]
     },
     {
-      "name": "ffmpeg-postprocess",
-      "source": "./skills/ffmpeg-postprocess",
+      "name": "ffmpeg-media",
+      "source": "./skills/ffmpeg-media",
       "description": "Post-process media files from any source with ffmpeg/ffprobe: merge separate video/audio tracks, remux, trim, transcode, burn subtitles, extract audio and verify output.",
       "category": "productivity",
       "keywords": [

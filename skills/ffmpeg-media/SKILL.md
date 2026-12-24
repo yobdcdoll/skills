@@ -1,8 +1,8 @@
 ---
-name: ffmpeg-postprocess
+name: ffmpeg-media
 description: 用 ffmpeg/ffprobe 对任意来源的视频/音频文件做后处理：合并分离的音视频轨为 mp4、remux、截取片段、抽音频、重编码/转码、烧录或内嵌字幕、截图与校验。用户要求合并 video/audio、剪切片、转 mp4、烧字幕或处理本地媒体文件时使用。
 metadata:
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # 媒体后处理（ffmpeg / ffprobe）

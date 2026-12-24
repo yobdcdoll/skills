@@ -1,6 +1,6 @@
 {
-  "name": "ffmpeg-postprocess",
-  "version": "1.0.0",
+  "name": "ffmpeg-media",
+  "version": "1.0.1",
   "description": "Post-process media files from any source with ffmpeg/ffprobe: merge separate video/audio tracks, remux, trim, transcode, burn subtitles, extract audio and verify output.",
   "author": {
     "name": "yobdcdoll",

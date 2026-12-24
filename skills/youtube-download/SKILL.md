@@ -1,13 +1,13 @@
 ---
 name: youtube-download
-description: 用 yt-dlp 下载 YouTube 视频分轨、自动字幕和元数据，处理代理、bot-check、断点续传与重试；只负责下载，不做 ffmpeg 合并/转码等后处理（后处理交给 ffmpeg-postprocess）。用户要求下载/保存 YouTube 视频、提取字幕或批量存档时使用。
+description: 用 yt-dlp 下载 YouTube 视频分轨、自动字幕和元数据，处理代理、bot-check、断点续传与重试；只负责下载，不做 ffmpeg 合并/转码等后处理（后处理交给 ffmpeg-media）。用户要求下载/保存 YouTube 视频、提取字幕或批量存档时使用。
 metadata:
   version: 1.1.0
 ---
 
 # YouTube 下载（yt-dlp）
 
-只用 `yt-dlp` 下载 YouTube 的视频轨、音频轨、自动字幕和元数据。**本 skill 不依赖 ffmpeg，也不做音视频合并、转码、烧字幕或截图**——那些交给 `ffmpeg-postprocess` skill。
+只用 `yt-dlp` 下载 YouTube 的视频轨、音频轨、自动字幕和元数据。**本 skill 不依赖 ffmpeg，也不做音视频合并、转码、烧字幕或截图**——那些交给 `ffmpeg-media` skill。
 
 仅用于个人学习、研究或已获授权的存档；遵守平台条款与版权。
 
@@ -56,7 +56,7 @@ python -m yt_dlp --no-warnings \
 
 - 选 AV1 可改用 `bv*[vcodec^=av01][height<=1080]`（文件更小）；默认模板里优先 H.264 是为兼容性。
 - 若只想要单个音视频合一的低清文件（通常最高 360p/720p），可用 `-f "b[ext=mp4][height<=720]"` 直接下单个 mp4；无需后处理。
-- 后续交给 `ffmpeg-postprocess` 把 video/ 和 audio/ 的文件合并为 mp4。
+- 后续交给 `ffmpeg-media` 把 video/ 和 audio/ 的文件合并为 mp4。
 - 需要指定列表 SOP 时先 `-F` 看可用 format id，再填 `-f`；不要同时开多个 yt-dlp 抢带宽。
 
 ## 元数据/章节（不下载）
@@ -89,5 +89,5 @@ python -m yt_dlp --skip-download \
 ## 完成后回报
 
 - 输出目录、文件名、视频轨/音频轨/字幕/元数据是否成功。
-- 说明下一步需用 `ffmpeg-postprocess` 合并音视频（或说明本次已直接下载单文件 mp4）。
+- 说明下一步需用 `ffmpeg-media` 合并音视频（或说明本次已直接下载单文件 mp4）。
 - 失败原因要如实说明，不虚构成功；不要删除用户已有文件。
