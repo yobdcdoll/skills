@@ -1,0 +1,22 @@
+{
+  "name": "publish-xhs",
+  "version": "1.0.0",
+  "description": "Publish local videos to Xiaohongshu creator platform with agent-browser persistent login, including upload, title/description, publishing and note status checks.",
+  "author": {
+    "name": "yobdcdoll",
+    "url": "https://github.com/yobdcdoll"
+  },
+  "homepage": "https://github.com/yobdcdoll/skills",
+  "repository": "https://github.com/yobdcdoll/skills",
+  "keywords": [
+    "xiaohongshu",
+    "publishing",
+    "video",
+    "upload",
+    "agent-browser",
+    "social"
+  ],
+  "skills": [
+    "./"
+  ]
+}

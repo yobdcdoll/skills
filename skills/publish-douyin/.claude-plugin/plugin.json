@@ -1,0 +1,22 @@
+{
+  "name": "publish-douyin",
+  "version": "1.0.0",
+  "description": "Publish local videos to Douyin creator center with agent-browser persistent login, including upload, title/description, publish wait and work status checks.",
+  "author": {
+    "name": "yobdcdoll",
+    "url": "https://github.com/yobdcdoll"
+  },
+  "homepage": "https://github.com/yobdcdoll/skills",
+  "repository": "https://github.com/yobdcdoll/skills",
+  "keywords": [
+    "douyin",
+    "publishing",
+    "video",
+    "upload",
+    "agent-browser",
+    "social"
+  ],
+  "skills": [
+    "./"
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "name": "yobdcdoll-skills",
-  "version": "2.2.8",
-  "description": "Reusable agent skills for exam restoration, GitHub network diagnostics, knowledge-point explainer videos, AI trending and Hacker News digests, Bilibili publishing, and plugin releases.",
+  "version": "2.5.0",
+  "description": "Reusable agent skills for exam restoration, GitHub network diagnostics, knowledge-point explainer videos, AI trending and Hacker News digests, Bilibili/Xiaohongshu/Douyin publishing, and plugin releases.",
   "author": {
     "name": "yobdcdoll"
   },
@@ -31,7 +31,14 @@
     "trending",
     "hackernews",
     "news",
-    "digest"
+    "digest",
+    "xiaohongshu",
+    "douyin",
+    "social",
+    "youtube",
+    "yt-dlp",
+    "download",
+    "ffmpeg"
   ],
   "skills": [
     "./skills/exam-clean",
@@ -41,6 +48,9 @@
     "./skills/release-plugin",
     "./skills/github-ai-trending",
     "./skills/hackernews-daily",
-    "./skills/ai-research-daily"
+    "./skills/ai-research-daily",
+    "./skills/publish-xhs",
+    "./skills/publish-douyin",
+    "./skills/youtube-download"
   ]
 }
