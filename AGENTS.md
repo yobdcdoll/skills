@@ -11,10 +11,11 @@ private prompts, credentials, or personal data.**
   `.claude-plugin/plugin.json` and `.cursor-plugin/plugin.json`.
 - `agents/<name>.md` — thin Claude Code subagent definitions. Role nouns
   (`h3-image-worker`, `social-media-ops`); they point at skills and hold only the
-  non-negotiable contract. Agent frontmatter may preload `skills:` and set `memory: project`.
-- `.claude/agent-memory/<agent-name>/MEMORY.md` — tracked agent memory: evolving,
-  cross-task lessons only. Machine facts go to the machine profile; stable knowledge
-  graduates into a skill's `references/`.
+  non-negotiable contract. Agent frontmatter may preload `skills:` and set `memory: user`.
+- `.claude/agent-memory/<agent-name>/MEMORY.md` — tracked copy of the agent's
+  **user-level** memory (`memory: user`, `~/.claude/agent-memory/<agent>/` linked to
+  this directory on each machine). Evolving, cross-task lessons only. Machine facts
+  go to the machine profile; stable knowledge graduates into a skill's `references/`.
 - `.claude-plugin/`, `.cursor-plugin/` — root manifests + marketplace entries.
 
 ## Formats

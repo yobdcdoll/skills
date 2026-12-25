@@ -1,6 +1,6 @@
-# h3-video-worker 项目级记忆
+# h3-video-worker 用户级记忆
 
-此目录是 `h3-video-worker` 的 agent 记忆（frontmatter `memory: project`），只记**可跨任务复用的视频经验与踩坑**。任务开始先读；结束后只追加/更正结论，保持精简（约 1–2 KB）。
+此目录是 `h3-video-worker` 的 agent 记忆（frontmatter `memory: user`；每台机器把 `~/.claude/agent-memory/h3-video-worker` 链接到本仓库这个目录，见 README），只记**可跨任务复用的视频经验与踩坑**。任务开始先读；结束后只追加/更正结论，保持精简（约 1–2 KB）。
 
 - 机器路径、模型文件名、显存/耗时等机器事实进 machine profile；若写在这里，标注 `[机器: <profile name>]`。
 - 不写逐条生成记录、原始工具输出、截图路径；不写凭据。

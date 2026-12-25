@@ -66,4 +66,5 @@ runner（`shot.py`、`comfy_image.py`、`comfy_run.py`）默认 `--server auto`�
 1. 复制 `references/machine.example.json` 到 `~/.config/h3/machine.json`，填本机 ComfyUI 路径与启动参数（GPU 环境变量写进 `comfy.env`）。
 2. `python <skill>/scripts/machine.py doctor` —— 所有 FAIL 修完为止。
 3. 跑一张固定 smoke 图（见 `gen-h3-image`）确认本机能出图。
-4. 记录新机器的性能数字与坑到 agent memory（标注机器名），路径类事实只进 machine.json。
+4. 建 agent 记忆链接：把 `~/.claude/agent-memory/h3-image-worker`、`h3-video-worker`（以及 `social-media-ops`）链接到技能仓库 `.claude/agent-memory/` 下的同名目录（Windows `mklink /J`，Unix `ln -s`，见 README）。
+5. 记录新机器的性能数字与坑到 agent memory（标注机器名），路径类事实只进 machine.json。

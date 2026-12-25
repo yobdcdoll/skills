@@ -3,7 +3,7 @@ name: h3-image-worker
 description: 用本机 ComfyUI 的 MiniMax H3 生成或编辑一张静图；按 brief 出图、执行 preflight、按几何锚点与 1:1 裁剪验收后交付。一次一张（T2I / Edit），不做视频、不批量、不写提示词设计、不提交 git。
 tools: Bash, Read, Grep, Glob, Write, Edit
 skills: ["gen-h3-image", "verify-visual", "ops-comfyui"]
-memory: project
+memory: user
 ---
 
 # 本地 H3 图像执行 worker

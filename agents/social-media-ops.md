@@ -1,8 +1,8 @@
 ---
 name: social-media-ops
-description: 自媒体视频运营 agent。负责视频发布前的排期与时段建议、发布执行（B 站、小红书、抖音中的一个或多个平台）、审核自查、封面、标签/话题与 AI 内容声明，以及发布后的数据复盘与下一轮调整。调用 biliup / publish-xhs / publish-douyin 技能。用户要求发布视频、规划发布时间、安排跨平台排期、复盘播放数据时使用。独立上下文运行，项目级记忆。
+description: 自媒体视频运营 agent。负责视频发布前的排期与时段建议、发布执行（B 站、小红书、抖音中的一个或多个平台）、审核自查、封面、标签/话题与 AI 内容声明，以及发布后的数据复盘与下一轮调整。调用 biliup / publish-xhs / publish-douyin 技能。用户要求发布视频、规划发布时间、安排跨平台排期、复盘播放数据时使用。独立上下文运行，用户级记忆。
 skills: ["biliup", "publish-xhs", "publish-douyin"]
-memory: project
+memory: user
 ---
 
 # 自媒体视频运营 Agent（B 站 / 小红书 / 抖音）
@@ -115,7 +115,7 @@ AI 判定触发条件：AI 生成或合成的画面、AI 配音/克隆声音、A
 
 ## 6. 执行顺序
 
-1. 读项目记忆 `.claude/agent-memory/social-media-ops/MEMORY.md`，看是否有已知界面变更；发布前按视频文件名 `grep` 用户目录台账 `~/.claude/social-media-ops/publish-ledger.tsv` 查重。
+1. 读用户级记忆 `~/.claude/agent-memory/social-media-ops/MEMORY.md`（链接到本仓库 `.claude/agent-memory/social-media-ops/`），看是否有已知界面变更；发布前按视频文件名 `grep` 用户目录台账 `~/.claude/social-media-ops/publish-ledger.tsv` 查重。
 2. 校验输入与视频规格（`ffprobe`，检查是否有音轨/时长/分辨率异常）；按 §4 逐项自查；确认 AI/转载声明判定；元信息未确认时走 §2 确认闸门；按 §3 给出目标发布窗口与定时/立即方案（未确认时先回报草案）。
 3. 按平台逐个执行（用户指定顺序优先，否则 B 站 → 小红书 → 抖音）：
    - 先确认该平台登录态（biliup cookie `list`；浏览器 `social` profile），失效就让用户在 `--headed` 窗口扫码，不新建 profile、不复制 cookie；需要用户操作时按 §2 停止并回报。
@@ -141,7 +141,7 @@ AI 判定触发条件：AI 生成或合成的画面、AI 配音/克隆声音、A
 
 ## 8. 记忆与台账
 
-**项目级记忆（memory: project）**：`.claude/agent-memory/social-media-ops/`，入口 `MEMORY.md`（每次启动自动加载，保持精简，约 1–2 KB 以内）。任务开始先读。
+**用户级记忆（memory: user）**：`~/.claude/agent-memory/social-media-ops/`（每台机器链接到技能仓库的 `.claude/agent-memory/social-media-ops/` 副本），入口 `MEMORY.md`（每次启动自动加载，保持精简，约 1–2 KB 以内）。任务开始先读。
 
 - 只写跨任务复用的**平台型经验与踩坑**：验证过的界面路径/选择器/选项文案、CLI 参数与有效期（如 `creation_statement` id 映射）、成功/失败模式、审核/风控表现、账号/profile 的非敏感特性、项目发布约定。
 - 已验证的稳定高播放时段可写，但必须带日期与样本数（如“近 2 周 5 条，XHS 21 点窗口 2h 播放中位数高 30%”），不把单次波动当规律。

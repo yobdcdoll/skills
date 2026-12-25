@@ -29,9 +29,25 @@
 
 | Agent | 用途 | 预载 skills | 记忆 |
 | --- | --- | --- | --- |
-| `social-media-ops` | 自媒体视频运营：排期与时段建议、发布执行（B 站 / 小红书 / 抖音）、审核自查、封面、标签/话题、AI 内容声明、发布后数据复盘 | `biliup`、`publish-xhs`、`publish-douyin` | 项目级 `.claude/agent-memory/social-media-ops/`（仅平台经验与踩坑）；发布台账在用户目录 `~/.claude/social-media-ops/publish-ledger.tsv` |
-| `h3-image-worker` | 本地 H3 静图执行 worker：一次一张（T2I / Edit），preflight + 锚点验收后交付 | `gen-h3-image`、`verify-visual`、`ops-comfyui` | 项目级 `.claude/agent-memory/h3-image-worker/`（模型行为、踩坑与待验证） |
-| `h3-video-worker` | 本地 H3 视频执行 worker：按 shot spec 一次一镜，postflight 验收后交付 | `gen-h3-video`、`verify-visual`、`ops-comfyui` | 项目级 `.claude/agent-memory/h3-video-worker/`（镜头参数、踩坑与待验证） |
+| `social-media-ops` | 自媒体视频运营：排期与时段建议、发布执行（B 站 / 小红书 / 抖音）、审核自查、封面、标签/话题、AI 内容声明、发布后数据复盘 | `biliup`、`publish-xhs`、`publish-douyin` | 用户级 `~/.claude/agent-memory/social-media-ops/`（链接自本仓库 `.claude/agent-memory/social-media-ops/`；仅平台经验与踩坑）；发布台账在用户目录 `~/.claude/social-media-ops/publish-ledger.tsv` |
+| `h3-image-worker` | 本地 H3 静图执行 worker：一次一张（T2I / Edit），preflight + 锚点验收后交付 | `gen-h3-image`、`verify-visual`、`ops-comfyui` | 用户级 `~/.claude/agent-memory/h3-image-worker/`（链接自本仓库副本；模型行为、踩坑与待验证） |
+| `h3-video-worker` | 本地 H3 视频执行 worker：按 shot spec 一次一镜，postflight 验收后交付 | `gen-h3-video`、`verify-visual`、`ops-comfyui` | 用户级 `~/.claude/agent-memory/h3-video-worker/`（链接自本仓库副本；镜头参数、踩坑与待验证） |
+
+### Agent 记忆（user 级）
+
+三个 agent 都用 `memory: user`：记忆在 `~/.claude/agent-memory/<agent>/MEMORY.md`，同一台机器的所有项目共享；仓库里的 `.claude/agent-memory/<agent>/` 是跨机器同步的副本。每台机器安装后建一次目录链接：
+
+```bash
+# Windows（管理员或开启开发者模式；cmd）
+mklink /J "%USERPROFILE%\.claude\agent-memory\social-media-ops" "%CD%\.claude\agent-memory\social-media-ops"
+mklink /J "%USERPROFILE%\.claude\agent-memory\h3-image-worker" "%CD%\.claude\agent-memory\h3-image-worker"
+mklink /J "%USERPROFILE%\.claude\agent-memory\h3-video-worker" "%CD%\.claude\agent-memory\h3-video-worker"
+
+# macOS / Linux（在仓库根目录）
+ln -s "$PWD/.claude/agent-memory/<agent>" "$HOME/.claude/agent-memory/<agent>"
+```
+
+没有 git 检出、只有插件缓存时，把仓库 `.claude/agent-memory/<agent>/MEMORY.md` 复制到 `~/.claude/agent-memory/<agent>/` 即可；需要跨机器同步时再回填仓库。
 
 ## Claude Code
 
@@ -106,7 +122,7 @@ Team marketplace 需要 Cursor Teams 或 Enterprise 套餐。公开分发可把�
 2. 在项目仓库根目录跑 `python <skill>/scripts/machine.py doctor`，把所有 FAIL 修完。
 3. 用 `gen-h3-image` 出一张 smoke 图确认可用。
 
-流程：`write-h3-prompt`（设计 brief/spec + prompt）→ `h3-image-worker` / `h3-video-worker`（制作）→ `verify-visual`（验收）；worker 经验记入各自 `.claude/agent-memory/<agent>/MEMORY.md`，机器路径只进 `machine.json`。技能只用 `AGENTS.md` + `SKILL.md` 通用格式，不提供 Cursor `.mdc` 规则。
+流程：`write-h3-prompt`（设计 brief/spec + prompt）→ `h3-image-worker` / `h3-video-worker`（制作）→ `verify-visual`（验收）；worker 经验记入各自用户级 `~/.claude/agent-memory/<agent>/MEMORY.md`（链接自本仓库副本），机器路径只进 `machine.json`。技能只用 `AGENTS.md` + `SKILL.md` 通用格式，不提供 Cursor `.mdc` 规则。
 
 安装与依赖：H3 这五个技能按整个 bundle 安装（`claude plugin install yobdcdoll-skills@skills`，或五个技能一起装）；单装某个生成技能时要同时装 `ops-comfyui` 并用 `OPS_COMFYUI_DIR` 指向其 `scripts/`。核心运维与图像脚本只用 Python 标准库；视频验收需要 `skills/gen-h3-video/requirements.txt`（opencv-python、numpy、insightface）、ffmpeg/ffprobe 与 InsightFace `buffalo_l` 模型，路径在 `machine.json` 的 `python` / `ffmpeg` / `ffprobe` 配置。
 

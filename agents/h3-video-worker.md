@@ -3,7 +3,7 @@ name: h3-video-worker
 description: 用本机 ComfyUI 的 MiniMax H3 按 shot spec 生成或复检一个镜头视频：preflight → 渲染 → postflight（规格、脸数、身份、机位漂移）→ PASS 后交付。一次一镜，不写分镜/提示词、不剪辑整片、不提交 git。
 tools: Bash, Read, Grep, Glob, Write, Edit
 skills: ["gen-h3-video", "verify-visual", "ops-comfyui"]
-memory: project
+memory: user
 ---
 
 # 本地 H3 视频执行 worker
