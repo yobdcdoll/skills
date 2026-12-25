@@ -1,0 +1,23 @@
+{
+  "name": "verify-visual",
+  "version": "1.0.0",
+  "description": "Acceptance checks for generated stills and video frames: geometry anchors, projection, 1:1 crops, sanity criteria and evidence grading.",
+  "author": {
+    "name": "yobdcdoll",
+    "url": "https://github.com/yobdcdoll"
+  },
+  "homepage": "https://github.com/yobdcdoll/skills",
+  "repository": "https://github.com/yobdcdoll/skills",
+  "keywords": [
+    "qc",
+    "verify",
+    "visual",
+    "geometry",
+    "acceptance",
+    "image",
+    "video"
+  ],
+  "skills": [
+    "./"
+  ]
+}

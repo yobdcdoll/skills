@@ -1,0 +1,20 @@
+{
+  "name": "this-machine",
+  "comfy": {
+    "host": "http://127.0.0.1:8188",
+    "exe": "/path/to/ComfyUI/venv/bin/python",
+    "cwd": "/path/to/ComfyUI/install",
+    "args": "ComfyUI/main.py --enable-manager",
+    "log_glob": "/path/to/ComfyUI/install/logs/*.log",
+    "output_root": null,
+    "reserve_vram": 6,
+    "ready_timeout_s": 420,
+    "env": {}
+  },
+  "gpu": {
+    "vendor": "auto"
+  },
+  "python": null,
+  "ffmpeg": "ffmpeg",
+  "ffprobe": "ffprobe"
+}

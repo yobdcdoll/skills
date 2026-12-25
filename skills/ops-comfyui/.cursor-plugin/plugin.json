@@ -1,0 +1,24 @@
+{
+  "name": "ops-comfyui",
+  "version": "1.0.0",
+  "description": "Operate a local ComfyUI install: machine profile, doctor self-check, server lifecycle, serial lock, stuck detection and log evidence.",
+  "author": {
+    "name": "yobdcdoll",
+    "url": "https://github.com/yobdcdoll"
+  },
+  "homepage": "https://github.com/yobdcdoll/skills",
+  "repository": "https://github.com/yobdcdoll/skills",
+  "keywords": [
+    "comfyui",
+    "ops",
+    "comfy",
+    "server",
+    "stuck-detection",
+    "gpu",
+    "machine-profile",
+    "local"
+  ],
+  "skills": [
+    "./"
+  ]
+}

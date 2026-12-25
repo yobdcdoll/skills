@@ -1,0 +1,9 @@
+{
+  "lora_must_reach_sampler": true,
+  "face_ref_keywords": ["front", "3q", "profile", "lowhead"],
+  "face_min_refs": 2,
+  "face_max_seconds": 3.0,
+  "face_preferred_short_side": 768,
+  "image_4mp_floor_pixels": 3500000,
+  "image_4mp_min_reserve_vram": 6.0
+}

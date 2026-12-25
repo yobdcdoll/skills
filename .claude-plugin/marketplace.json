@@ -9,7 +9,7 @@
     {
       "name": "yobdcdoll-skills",
       "source": "./",
-      "description": "All eleven skills bundled: exam restoration, knowledge-point explainer videos, AI trending digests, Hacker News digests, Bilibili publishing, Xiaohongshu publishing, Douyin publishing, and one-command plugin releases.",
+      "description": "All sixteen skills bundled: exam restoration, explainer videos, digests, publishing, local H3 image/video production and QC, and plugin releases.",
       "category": "productivity",
       "keywords": [
         "education",
@@ -201,6 +201,82 @@
         "subtitles",
         "transcode",
         "postprocess"
+      ]
+    },
+    {
+      "name": "ops-comfyui",
+      "source": "./skills/ops-comfyui",
+      "description": "Operate a local ComfyUI install: machine profile, doctor self-check, server lifecycle, serial lock, stuck detection and log evidence.",
+      "category": "productivity",
+      "keywords": [
+        "comfyui",
+        "ops",
+        "comfy",
+        "server",
+        "stuck-detection",
+        "gpu",
+        "machine-profile",
+        "local"
+      ]
+    },
+    {
+      "name": "gen-h3-image",
+      "source": "./skills/gen-h3-image",
+      "description": "Generate or edit one still image with local MiniMax H3 on ComfyUI, with preflight checks and anchor-based acceptance.",
+      "category": "creative",
+      "keywords": [
+        "minimax",
+        "h3",
+        "image",
+        "comfyui",
+        "text-to-image",
+        "image-edit",
+        "local"
+      ]
+    },
+    {
+      "name": "gen-h3-video",
+      "source": "./skills/gen-h3-video",
+      "description": "Generate and postflight-check one shot video from a spec with local MiniMax H3 on ComfyUI.",
+      "category": "creative",
+      "keywords": [
+        "minimax",
+        "h3",
+        "video",
+        "comfyui",
+        "shot",
+        "postflight",
+        "local"
+      ]
+    },
+    {
+      "name": "write-h3-prompt",
+      "source": "./skills/write-h3-prompt",
+      "description": "Design H3 image/video prompts and shot specs: task form, reference roles, geometry anchors, measured model behaviour.",
+      "category": "creative",
+      "keywords": [
+        "minimax",
+        "h3",
+        "prompt",
+        "design",
+        "brief",
+        "spec",
+        "expression"
+      ]
+    },
+    {
+      "name": "verify-visual",
+      "source": "./skills/verify-visual",
+      "description": "Acceptance checks for generated stills and video frames: geometry anchors, projection, 1:1 crops, sanity criteria and evidence grading.",
+      "category": "productivity",
+      "keywords": [
+        "qc",
+        "verify",
+        "visual",
+        "geometry",
+        "acceptance",
+        "image",
+        "video"
       ]
     }
   ]

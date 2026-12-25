@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "H3 image brief",
+  "description": "One image task, one file. Produced by write-h3-prompt, consumed by h3-image-worker / gen-h3-image.",
+  "type": "object",
+  "required": ["type", "goal", "size", "prompt_file", "anchors", "output"],
+  "properties": {
+    "project": {
+      "type": "string",
+      "description": "artifacts/<project>; normally the docs/content slug"
+    },
+    "type": {
+      "enum": ["t2i", "edit"]
+    },
+    "goal": {
+      "type": "string",
+      "description": "one sentence: what this image must establish"
+    },
+    "size": {
+      "type": "array",
+      "items": { "type": "integer" },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "WxH, both multiples of 32, area >= 4 MP"
+    },
+    "seed": { "type": "integer" },
+    "prompt_file": { "type": "string" },
+    "refs": {
+      "type": "array",
+      "description": "required for edit; at most one 4 MP reference",
+      "items": {
+        "type": "object",
+        "required": ["path"],
+        "properties": {
+          "path": { "type": "string" },
+          "role": { "type": "string" },
+          "change": { "type": "string", "description": "region allowed to change" },
+          "keep": { "type": "string", "description": "region that must stay identical" }
+        }
+      }
+    },
+    "anchors": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 2,
+      "description": "quantifiable acceptance relations; see verify-visual/references/anchor-template.md"
+    },
+    "output": {
+      "type": "string",
+      "description": "artifacts/<project>/gen/<shot>/v<N>/<name>.png"
+    },
+    "version": { "type": "integer", "default": 1 },
+    "retry_cap": { "type": "integer", "default": 2 },
+    "workflow": {
+      "type": "string",
+      "description": "optional override; defaults from gen-h3-image/assets/workflows/"
+    }
+  }
+}

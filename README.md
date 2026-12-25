@@ -17,6 +17,11 @@
 | `youtube-download` | 用 yt-dlp 下载 YouTube 视频轨/音频轨、自动字幕和元数据（含代理、bot-check、断点续传）；不做合并/转码 |
 | `ffmpeg-media` | 用 ffmpeg/ffprobe 对任意来源的视频/音频文件做后处理：合并音视频轨、remux、裁剪、转码、烧字幕、抽音频与校验 |
 | `release-plugin` | 发布前检查、bump 版本、提交并推送 skill 改动（不负责更新已安装插件） |
+| `write-h3-prompt` | 设计 H3 图像/视频提示词与镜头规格：形态决策、参考图分工、几何锚点、模型实测行为与表情动作单元 |
+| `gen-h3-image` | 用本机 ComfyUI 的 MiniMax H3 生成/编辑一张静图（T2I / Edit），自动 preflight + 锚点验收 |
+| `gen-h3-video` | 按 shot spec 用本机 ComfyUI 的 MiniMax H3 生成并 postflight 验收一镜视频 |
+| `verify-visual` | 验收静图与视频抽帧：几何锚点、投影反推、1:1 裁剪、物理/功能自洽判据、证据分级 |
+| `ops-comfyui` | 本机 ComfyUI 运维：机器档案、doctor 自检、服务起停、串行锁、卡死三信号判定 |
 
 ## Agents
 
@@ -25,13 +30,15 @@
 | Agent | 用途 | 预载 skills | 记忆 |
 | --- | --- | --- | --- |
 | `social-media-ops` | 自媒体视频运营：排期与时段建议、发布执行（B 站 / 小红书 / 抖音）、审核自查、封面、标签/话题、AI 内容声明、发布后数据复盘 | `biliup`、`publish-xhs`、`publish-douyin` | 项目级 `.claude/agent-memory/social-media-ops/`（仅平台经验与踩坑）；发布台账在用户目录 `~/.claude/social-media-ops/publish-ledger.tsv` |
+| `h3-image-worker` | 本地 H3 静图执行 worker：一次一张（T2I / Edit），preflight + 锚点验收后交付 | `gen-h3-image`、`verify-visual`、`ops-comfyui` | 项目级 `.claude/agent-memory/h3-image-worker/`（模型行为、踩坑与待验证） |
+| `h3-video-worker` | 本地 H3 视频执行 worker：按 shot spec 一次一镜，postflight 验收后交付 | `gen-h3-video`、`verify-visual`、`ops-comfyui` | 项目级 `.claude/agent-memory/h3-video-worker/`（镜头参数、踩坑与待验证） |
 
 ## Claude Code
 
 ```bash
 claude plugin marketplace add yobdcdoll/skills
 
-# 一次装齐十一个技能（插件名前缀 yobdcdoll-skills:）
+# 一次装齐十六个技能（插件名前缀 yobdcdoll-skills:）
 claude plugin install yobdcdoll-skills@skills
 
 # 或按需单独安装
@@ -46,6 +53,11 @@ claude plugin install publish-xhs@skills
 claude plugin install publish-douyin@skills
 claude plugin install youtube-download@skills
 claude plugin install ffmpeg-media@skills
+claude plugin install write-h3-prompt@skills
+claude plugin install gen-h3-image@skills
+claude plugin install gen-h3-video@skills
+claude plugin install verify-visual@skills
+claude plugin install ops-comfyui@skills
 ```
 
 ## Codex
@@ -53,7 +65,7 @@ claude plugin install ffmpeg-media@skills
 ```bash
 codex plugin marketplace add yobdcdoll/skills
 
-# 一次装齐十一个技能
+# 一次装齐十六个技能
 codex plugin add yobdcdoll-skills@skills
 
 # 或按需单独安装
@@ -68,6 +80,11 @@ codex plugin add publish-xhs@skills
 codex plugin add publish-douyin@skills
 codex plugin add youtube-download@skills
 codex plugin add ffmpeg-media@skills
+codex plugin add write-h3-prompt@skills
+codex plugin add gen-h3-image@skills
+codex plugin add gen-h3-video@skills
+codex plugin add verify-visual@skills
+codex plugin add ops-comfyui@skills
 ```
 
 ## Cursor
@@ -80,6 +97,18 @@ Cursor 从仓库根目录的 `.cursor-plugin/marketplace.json` 读取插件目�
 
 Team marketplace 需要 Cursor Teams 或 Enterprise 套餐。公开分发可把同一仓库提交到
 [Cursor Marketplace](https://cursor.com/marketplace/publish)。
+
+## 本地 H3 图像 / 视频（MiniMax H3 on ComfyUI）
+
+这一组技能与 agent 都复用同一套本机运维（`ops-comfyui`）。每台机器做一次配置：
+
+1. 复制 `skills/ops-comfyui/references/machine.example.json` 到 `~/.config/h3/machine.json`，填本机 ComfyUI 的 `exe`、`cwd`、`args`、`log_glob`、`comfy.env`（如 `HIP_VISIBLE_DEVICES`）。
+2. 在项目仓库根目录跑 `python <skill>/scripts/machine.py doctor`，把所有 FAIL 修完。
+3. 用 `gen-h3-image` 出一张 smoke 图确认可用。
+
+流程：`write-h3-prompt`（设计 brief/spec + prompt）→ `h3-image-worker` / `h3-video-worker`（制作）→ `verify-visual`（验收）；worker 经验记入各自 `.claude/agent-memory/<agent>/MEMORY.md`，机器路径只进 `machine.json`。技能只用 `AGENTS.md` + `SKILL.md` 通用格式，不提供 Cursor `.mdc` 规则。
+
+安装与依赖：H3 这五个技能按整个 bundle 安装（`claude plugin install yobdcdoll-skills@skills`，或五个技能一起装）；单装某个生成技能时要同时装 `ops-comfyui` 并用 `OPS_COMFYUI_DIR` 指向其 `scripts/`。核心运维与图像脚本只用 Python 标准库；视频验收需要 `skills/gen-h3-video/requirements.txt`（opencv-python、numpy、insightface）、ffmpeg/ffprobe 与 InsightFace `buffalo_l` 模型，路径在 `machine.json` 的 `python` / `ffmpeg` / `ffprobe` 配置。
 
 ## 日报脚本
 

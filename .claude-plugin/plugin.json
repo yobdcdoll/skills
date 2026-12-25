@@ -1,7 +1,7 @@
 {
   "name": "yobdcdoll-skills",
-  "version": "2.8.0",
-  "description": "Reusable agent skills for exam restoration, knowledge-point explainer videos, AI trending and Hacker News digests, Bilibili/Xiaohongshu/Douyin publishing, and plugin releases.",
+  "version": "2.9.0",
+  "description": "Reusable agent skills for exam restoration, knowledge-point explainer videos, AI trending and Hacker News digests, Bilibili/Xiaohongshu/Douyin publishing, local MiniMax H3 image/video production and QC, and plugin releases.",
   "author": {
     "name": "yobdcdoll",
     "url": "https://github.com/yobdcdoll"
@@ -41,7 +41,32 @@
     "ffprobe",
     "postprocess",
     "merge",
-    "transcode"
+    "transcode",
+    "comfyui",
+    "ops",
+    "comfy",
+    "server",
+    "stuck-detection",
+    "gpu",
+    "machine-profile",
+    "local",
+    "minimax",
+    "h3",
+    "image",
+    "text-to-image",
+    "image-edit",
+    "shot",
+    "postflight",
+    "prompt",
+    "design",
+    "brief",
+    "spec",
+    "expression",
+    "qc",
+    "verify",
+    "visual",
+    "geometry",
+    "acceptance"
   ],
   "skills": [
     "./skills/exam-clean",
@@ -54,6 +79,11 @@
     "./skills/publish-xhs",
     "./skills/publish-douyin",
     "./skills/youtube-download",
-    "./skills/ffmpeg-media"
+    "./skills/ffmpeg-media",
+    "./skills/ops-comfyui",
+    "./skills/gen-h3-image",
+    "./skills/gen-h3-video",
+    "./skills/write-h3-prompt",
+    "./skills/verify-visual"
   ]
 }

@@ -1,0 +1,6 @@
+# Video postflight / QC extras (gen-h3-video only).
+# Core ops and image scripts use the Python standard library only.
+# machine.py doctor checks these in the configured python (profile `python` / H3_PYTHON).
+opencv-python
+numpy
+insightface

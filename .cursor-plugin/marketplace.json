@@ -4,15 +4,15 @@
     "name": "yobdcdoll"
   },
   "metadata": {
-    "description": "Reusable agent skills for exam restoration, knowledge-point explainer videos, AI trending and Hacker News digests, Bilibili/Xiaohongshu/Douyin publishing, and plugin releases.",
-    "version": "2.8.0"
+    "description": "Reusable agent skills for exam restoration, knowledge-point explainer videos, AI trending and Hacker News digests, Bilibili/Xiaohongshu/Douyin publishing, local MiniMax H3 image/video production and QC, and plugin releases.",
+    "version": "2.9.0"
   },
   "plugins": [
     {
       "name": "yobdcdoll-skills",
       "source": "./",
-      "description": "All eleven skills bundled: exam restoration, knowledge-point explainer videos, AI trending digests, Hacker News digests, Bilibili publishing, Xiaohongshu publishing, Douyin publishing, and one-command plugin releases.",
-      "version": "2.8.0",
+      "description": "All sixteen skills bundled: exam restoration, explainer videos, digests, publishing, local H3 image/video production and QC, and plugin releases.",
+      "version": "2.9.0",
       "author": {
         "name": "yobdcdoll"
       },
@@ -47,7 +47,13 @@
         "ffprobe",
         "postprocess",
         "merge",
-        "transcode"
+        "transcode",
+        "minimax",
+        "h3",
+        "comfyui",
+        "image",
+        "prompt",
+        "qc"
       ]
     },
     {
@@ -252,6 +258,102 @@
         "subtitles",
         "transcode",
         "postprocess"
+      ]
+    },
+    {
+      "name": "ops-comfyui",
+      "source": "./skills/ops-comfyui",
+      "description": "Operate a local ComfyUI install: machine profile, doctor self-check, server lifecycle, serial lock, stuck detection and log evidence.",
+      "version": "1.0.0",
+      "author": {
+        "name": "yobdcdoll"
+      },
+      "repository": "https://github.com/yobdcdoll/skills",
+      "keywords": [
+        "comfyui",
+        "ops",
+        "comfy",
+        "server",
+        "stuck-detection",
+        "gpu",
+        "machine-profile",
+        "local"
+      ]
+    },
+    {
+      "name": "gen-h3-image",
+      "source": "./skills/gen-h3-image",
+      "description": "Generate or edit one still image with local MiniMax H3 on ComfyUI, with preflight checks and anchor-based acceptance.",
+      "version": "1.0.0",
+      "author": {
+        "name": "yobdcdoll"
+      },
+      "repository": "https://github.com/yobdcdoll/skills",
+      "keywords": [
+        "minimax",
+        "h3",
+        "image",
+        "comfyui",
+        "text-to-image",
+        "image-edit",
+        "local"
+      ]
+    },
+    {
+      "name": "gen-h3-video",
+      "source": "./skills/gen-h3-video",
+      "description": "Generate and postflight-check one shot video from a spec with local MiniMax H3 on ComfyUI.",
+      "version": "1.0.0",
+      "author": {
+        "name": "yobdcdoll"
+      },
+      "repository": "https://github.com/yobdcdoll/skills",
+      "keywords": [
+        "minimax",
+        "h3",
+        "video",
+        "comfyui",
+        "shot",
+        "postflight",
+        "local"
+      ]
+    },
+    {
+      "name": "write-h3-prompt",
+      "source": "./skills/write-h3-prompt",
+      "description": "Design H3 image/video prompts and shot specs: task form, reference roles, geometry anchors, measured model behaviour.",
+      "version": "1.0.0",
+      "author": {
+        "name": "yobdcdoll"
+      },
+      "repository": "https://github.com/yobdcdoll/skills",
+      "keywords": [
+        "minimax",
+        "h3",
+        "prompt",
+        "design",
+        "brief",
+        "spec",
+        "expression"
+      ]
+    },
+    {
+      "name": "verify-visual",
+      "source": "./skills/verify-visual",
+      "description": "Acceptance checks for generated stills and video frames: geometry anchors, projection, 1:1 crops, sanity criteria and evidence grading.",
+      "version": "1.0.0",
+      "author": {
+        "name": "yobdcdoll"
+      },
+      "repository": "https://github.com/yobdcdoll/skills",
+      "keywords": [
+        "qc",
+        "verify",
+        "visual",
+        "geometry",
+        "acceptance",
+        "image",
+        "video"
       ]
     }
   ]

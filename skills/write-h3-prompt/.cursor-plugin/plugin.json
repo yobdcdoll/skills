@@ -1,0 +1,23 @@
+{
+  "name": "write-h3-prompt",
+  "version": "1.0.0",
+  "description": "Design H3 image/video prompts and shot specs: task form, reference roles, geometry anchors, measured model behaviour.",
+  "author": {
+    "name": "yobdcdoll",
+    "url": "https://github.com/yobdcdoll"
+  },
+  "homepage": "https://github.com/yobdcdoll/skills",
+  "repository": "https://github.com/yobdcdoll/skills",
+  "keywords": [
+    "minimax",
+    "h3",
+    "prompt",
+    "design",
+    "brief",
+    "spec",
+    "expression"
+  ],
+  "skills": [
+    "./"
+  ]
+}

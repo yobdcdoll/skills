@@ -1,0 +1,40 @@
+{
+ "delivery_aspect": [
+  9,
+  16
+ ],
+ "max_crop_pct": 5,
+ "min_final_width": 576,
+ "fps": 24,
+ "duration_tolerance": 0.2,
+ "min_face_px": 16,
+ "min_det_score": 0.6,
+ "max_face_width_pct": 0.6,
+ "max_face_height_pct": 0.7,
+ "reflection_cos": 0.5,
+ "camera_drift_px": 8,
+ "face_preferred_short_side": 768,
+ "angle_thresholds": {
+  "front": 0.65,
+  "3q": 0.6,
+  "profile": 0.5,
+  "lowhead": 0.5
+ },
+ "notes": {
+  "delivery_aspect": "the only fixed thing: what the film delivers. Generation size is per spec.",
+  "max_crop_pct": "a clip may be generated at another aspect as long as cropping to delivery removes no more than this percentage of the long side",
+  "min_final_width": "after cropping to delivery the width must still be at least this (the edit upscales to 1080)",
+  "min_face_px": "ignore faces smaller than this: reflections and background people in a portrait frame rarely reach it",
+  "min_det_score": "InsightFace confidence floor; a bogus 553x1032 box on #8 scored 0.562 while the real profile scored 0.713",
+  "max_face_width_pct": "a bbox wider than this fraction of the frame is a detector false positive, not a face",
+  "max_face_height_pct": "same for height",
+  "reflection_cos": "a second face whose embedding matches the main face at or above this is a reflection of the same person, not another person",
+  "camera_drift_px": "use a static ROI (--static-roi) on shots with rain, steam or moving reflections; the global metric counts that motion as camera drift",
+  "face_preferred_short_side": "default only: specs may ask for 1080p or anything else; below this is a NOTE, never a FAIL. 608x1056 drifted 35-41 px over 3 s, 768 short side measured 0.05 px.",
+  "angle_thresholds": "calibrated against the role's own cross-angle cosines minus margin; a project config overrides them",
+  "delivery_width": "the edit upscales the cropped clip to this width; used to judge how big a face will read at delivery",
+  "identity_face_px": "a face at or above this size at delivery must declare an identity panel (the role own cross-angle cosines are the reference); below it hair, apron and silhouette carry identity, per identity-pipeline.md"
+ },
+ "delivery_width": 1080,
+ "identity_face_px": 80
+}

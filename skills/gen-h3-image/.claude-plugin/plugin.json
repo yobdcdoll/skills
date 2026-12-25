@@ -1,0 +1,23 @@
+{
+  "name": "gen-h3-image",
+  "version": "1.0.0",
+  "description": "Generate or edit one still image with local MiniMax H3 on ComfyUI, with preflight checks and anchor-based acceptance.",
+  "author": {
+    "name": "yobdcdoll",
+    "url": "https://github.com/yobdcdoll"
+  },
+  "homepage": "https://github.com/yobdcdoll/skills",
+  "repository": "https://github.com/yobdcdoll/skills",
+  "keywords": [
+    "minimax",
+    "h3",
+    "image",
+    "comfyui",
+    "text-to-image",
+    "image-edit",
+    "local"
+  ],
+  "skills": [
+    "./"
+  ]
+}

@@ -1,0 +1,173 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Shot spec",
+ "description": "One shot, one file. Project-specific numbers live in the project config, not here.",
+ "type": "object",
+ "required": [
+  "project",
+  "shot",
+  "type",
+  "seed",
+  "prompt_file"
+ ],
+ "properties": {
+  "project": {
+   "type": "string",
+   "description": "artifacts/<project>, normally the docs/content slug"
+  },
+  "config": {
+   "type": "string",
+   "description": "optional project config path; defaults to docs/content/<project>/shot-config.json"
+  },
+  "shot": {
+   "type": "string"
+  },
+  "version": {
+   "type": "integer",
+   "default": 1
+  },
+  "type": {
+   "enum": [
+    "r2v",
+    "i2v",
+    "image"
+   ]
+  },
+  "workflow": {
+   "type": "string",
+   "description": "optional override of the default workflow for the type"
+  },
+  "size": {
+   "type": "array",
+   "items": {
+    "type": "integer"
+   },
+   "minItems": 2,
+   "maxItems": 2,
+   "description": "optional; defaults from the project config: face 768x1344, other 576x1024. Both sides must be multiples of 32."
+  },
+  "seconds": {
+   "type": "number",
+   "description": "requested duration; face shots should stay within the project's face window"
+  },
+  "trim": {
+   "type": "array",
+   "items": {
+    "type": "number"
+   },
+   "minItems": 2,
+   "maxItems": 2,
+   "description": "[start, duration] in seconds taken from the generated clip; this is the delivered length and what postflight checks"
+  },
+  "seed": {
+   "type": "integer"
+  },
+  "refs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "path",
+     "role"
+    ],
+    "properties": {
+     "path": {
+      "type": "string"
+     },
+     "role": {
+      "enum": [
+       "front",
+       "3q",
+       "profile",
+       "lowhead",
+       "scene",
+       "other"
+      ]
+     }
+    }
+   },
+   "description": "ordered; maps to <Picture 1..n> in the prompt"
+  },
+  "prompt_file": {
+   "type": "string"
+  },
+  "first_frame": {
+   "type": "string",
+   "description": "i2v only"
+  },
+  "acceptance": {
+   "type": "object",
+   "properties": {
+    "angle": {
+     "enum": [
+      "front",
+      "3q",
+      "profile",
+      "lowhead"
+     ]
+    },
+    "faces": {
+     "type": "integer",
+     "description": "expected face count in sampled frames"
+    },
+    "panel": {
+     "type": "string",
+     "description": "matching-angle reference for the identity check"
+    },
+    "min_cos": {
+     "type": "number",
+     "description": "overrides the project threshold for this shot"
+    },
+    "camera_roi": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 4,
+     "maxItems": 4,
+     "description": "x0,y0,x1,y1 fractions of a static region (shelves, wall) used for the camera check: rain, steam and moving reflections otherwise count as drift"
+    },
+    "reflection_roi": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 4,
+     "maxItems": 4,
+     "description": "x0,y0,x1,y1 fractions where a glass reflection of the same person is allowed; a second face outside it still fails"
+    },
+    "min_face_px": {
+     "type": "integer",
+     "description": "ignore detections smaller than this; use for back views where a cheek sliver should not count"
+    },
+    "faces_max": {
+     "type": "integer",
+     "description": "upper bound only: the face may come and go, e.g. a head turned down or a wide shot; overrides faces"
+    }
+   }
+  },
+  "delivery": {
+   "type": "object",
+   "properties": {
+    "aspect": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "max_crop_pct": {
+     "type": "number"
+    },
+    "min_width": {
+     "type": "integer"
+    }
+   }
+  },
+  "output": {
+   "type": "string",
+   "description": "relative path under the repo root; copied there on PASS"
+  }
+ }
+}

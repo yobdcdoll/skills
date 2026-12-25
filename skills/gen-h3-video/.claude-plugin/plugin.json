@@ -1,0 +1,23 @@
+{
+  "name": "gen-h3-video",
+  "version": "1.0.0",
+  "description": "Generate and postflight-check one shot video from a spec with local MiniMax H3 on ComfyUI.",
+  "author": {
+    "name": "yobdcdoll",
+    "url": "https://github.com/yobdcdoll"
+  },
+  "homepage": "https://github.com/yobdcdoll/skills",
+  "repository": "https://github.com/yobdcdoll/skills",
+  "keywords": [
+    "minimax",
+    "h3",
+    "video",
+    "comfyui",
+    "shot",
+    "postflight",
+    "local"
+  ],
+  "skills": [
+    "./"
+  ]
+}
