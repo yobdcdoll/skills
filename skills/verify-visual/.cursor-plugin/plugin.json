@@ -1,6 +1,6 @@
 {
   "name": "verify-visual",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Acceptance checks for generated stills and video frames: geometry anchors, projection, 1:1 crops, sanity criteria and evidence grading.",
   "author": {
     "name": "yobdcdoll",

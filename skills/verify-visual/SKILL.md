@@ -2,7 +2,7 @@
 name: verify-visual
 description: 验收静图和视频抽帧：先写判据再看图，用几何锚点、投影反推、轴与端点、接触遮挡、1:1 裁剪和物理/功能自洽判据，给出 PASS / FAIL / unknown 与 [测]/[看]/[推] 证据分级。出图/出片后自检或复核别人的结果时使用；模型无关、项目无关。
 metadata:
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # verify-visual：静帧视觉验收

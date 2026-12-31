@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Reusable agent skills for exam restoration, knowledge-point explainer videos, AI trending and Hacker News digests, Bilibili/Xiaohongshu/Douyin publishing, local MiniMax H3 image/video production and QC, and plugin releases.",
-    "version": "2.9.1"
+    "version": "2.9.2"
   },
   "plugins": [
     {
       "name": "yobdcdoll-skills",
       "source": "./",
       "description": "All sixteen skills bundled: exam restoration, explainer videos, digests, publishing, local H3 image/video production and QC, and plugin releases.",
-      "version": "2.9.1",
+      "version": "2.9.2",
       "author": {
         "name": "yobdcdoll"
       },
@@ -341,7 +341,7 @@
       "name": "verify-visual",
       "source": "./skills/verify-visual",
       "description": "Acceptance checks for generated stills and video frames: geometry anchors, projection, 1:1 crops, sanity criteria and evidence grading.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "yobdcdoll"
       },
