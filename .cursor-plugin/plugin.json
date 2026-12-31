@@ -1,6 +1,6 @@
 {
   "name": "yobdcdoll-skills",
-  "version": "2.9.2",
+  "version": "2.10.0",
   "description": "Reusable agent skills for exam restoration, knowledge-point explainer videos, AI trending and Hacker News digests, Bilibili/Xiaohongshu/Douyin publishing, local MiniMax H3 image/video production and QC, and plugin releases.",
   "author": {
     "name": "yobdcdoll"
@@ -65,7 +65,10 @@
     "verify",
     "visual",
     "geometry",
-    "acceptance"
+    "acceptance",
+    "director",
+    "producer",
+    "production"
   ],
   "skills": [
     "./skills/exam-clean",
@@ -83,6 +86,7 @@
     "./skills/gen-h3-image",
     "./skills/gen-h3-video",
     "./skills/write-h3-prompt",
-    "./skills/verify-visual"
+    "./skills/verify-visual",
+    "./skills/direct-film"
   ]
 }

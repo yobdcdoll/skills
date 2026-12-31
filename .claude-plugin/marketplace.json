@@ -9,7 +9,7 @@
     {
       "name": "yobdcdoll-skills",
       "source": "./",
-      "description": "All sixteen skills bundled: exam restoration, explainer videos, digests, publishing, local H3 image/video production and QC, and plugin releases.",
+      "description": "All seventeen skills bundled: exam restoration, explainer videos, digests, publishing, local H3 image/video production and QC, production direction, and plugin releases.",
       "category": "productivity",
       "keywords": [
         "education",
@@ -277,6 +277,24 @@
         "acceptance",
         "image",
         "video"
+      ]
+    },
+    {
+      "name": "direct-film",
+      "source": "./skills/direct-film",
+      "description": "Production-director protocol for the main session: production board, crew subagent dispatch (screenwriter, shot-designer, continuity-qc, post-production), serial GPU lanes, human gates.",
+      "category": "creative",
+      "keywords": [
+        "production",
+        "director",
+        "producer",
+        "crew",
+        "board",
+        "dispatch",
+        "workflow",
+        "short-drama",
+        "mv",
+        "subagent"
       ]
     }
   ]

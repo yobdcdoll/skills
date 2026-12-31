@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Reusable agent skills for exam restoration, knowledge-point explainer videos, AI trending and Hacker News digests, Bilibili/Xiaohongshu/Douyin publishing, local MiniMax H3 image/video production and QC, and plugin releases.",
-    "version": "2.9.2"
+    "version": "2.10.0"
   },
   "plugins": [
     {
       "name": "yobdcdoll-skills",
       "source": "./",
-      "description": "All sixteen skills bundled: exam restoration, explainer videos, digests, publishing, local H3 image/video production and QC, and plugin releases.",
-      "version": "2.9.2",
+      "description": "All seventeen skills bundled: exam restoration, explainer videos, digests, publishing, local H3 image/video production and QC, production direction, and plugin releases.",
+      "version": "2.10.0",
       "author": {
         "name": "yobdcdoll"
       },
@@ -354,6 +354,28 @@
         "acceptance",
         "image",
         "video"
+      ]
+    },
+    {
+      "name": "direct-film",
+      "source": "./skills/direct-film",
+      "description": "Production-director protocol for the main session: production board, crew subagent dispatch (screenwriter, shot-designer, continuity-qc, post-production), serial GPU lanes, human gates.",
+      "version": "1.0.0",
+      "author": {
+        "name": "yobdcdoll"
+      },
+      "repository": "https://github.com/yobdcdoll/skills",
+      "keywords": [
+        "production",
+        "director",
+        "producer",
+        "crew",
+        "board",
+        "dispatch",
+        "workflow",
+        "short-drama",
+        "mv",
+        "subagent"
       ]
     }
   ]

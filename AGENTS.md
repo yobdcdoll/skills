@@ -39,14 +39,16 @@ private prompts, credentials, or personal data.**
 
 | Stage | Skill | Agent | Notes |
 | --- | --- | --- | --- |
-| design | `write-h3-prompt` | — | brief/spec + prompt file; no GPU |
+| direct | `direct-film` | — (main session) | brief -> board, dispatch, human gates, serial GPU lane |
+| design | `write-h3-prompt` | `shot-designer` | brief/spec + prompt file; no GPU |
 | produce | `gen-h3-image` | `h3-image-worker` | one still per task |
 | produce | `gen-h3-video` | `h3-video-worker` | one shot per spec |
-| verify | `verify-visual` | — | stills/frames; model-agnostic |
+| verify | `verify-visual` | `continuity-qc` | stills/frames; model-agnostic |
+| post | `ffmpeg-media` | `post-production` | assembly, sound, subtitles, delivery manifest |
 | ops | `ops-comfyui` | — | machine profile, doctor, server, lock, stuck detection |
 
 `gen-h3-image` and `gen-h3-video` share `ops-comfyui/scripts/`. Install the H3 family as one
-bundle (`yobdcdoll-skills@skills`, or all five skills together); if a skill is installed alone,
+bundle (`yobdcdoll-skills@skills`, or all six skills together); if a skill is installed alone,
 set `OPS_COMFYUI_DIR` to `ops-comfyui/scripts/`. Video postflight extras are listed in
 `skills/gen-h3-video/requirements.txt`. Machine setup: copy `ops-comfyui/references/machine.example.json`
 to `~/.config/h3/machine.json`, run `machine.py doctor`, then one smoke still.

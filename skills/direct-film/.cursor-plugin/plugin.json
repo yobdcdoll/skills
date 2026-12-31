@@ -1,0 +1,26 @@
+{
+  "name": "direct-film",
+  "version": "1.0.0",
+  "description": "Production-director protocol for the main session: turn a brief into a production board, dispatch crew subagents (screenwriter, shot-designer, continuity-qc, post-production), enforce serial GPU lanes and human gates, and keep state in repo files.",
+  "author": {
+    "name": "yobdcdoll",
+    "url": "https://github.com/yobdcdoll"
+  },
+  "homepage": "https://github.com/yobdcdoll/skills",
+  "repository": "https://github.com/yobdcdoll/skills",
+  "keywords": [
+    "production",
+    "director",
+    "producer",
+    "crew",
+    "board",
+    "dispatch",
+    "workflow",
+    "short-drama",
+    "mv",
+    "subagent"
+  ],
+  "skills": [
+    "./"
+  ]
+}

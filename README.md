@@ -22,6 +22,7 @@
 | `gen-h3-video` | 按 shot spec 用本机 ComfyUI 的 MiniMax H3 生成并 postflight 验收一镜视频 |
 | `verify-visual` | 验收静图与视频抽帧：几何锚点、投影反推、1:1 裁剪、物理/功能自洽判据、证据分级 |
 | `ops-comfyui` | 本机 ComfyUI 运维：机器档案、doctor 自检、服务起停、串行锁、卡死三信号判定 |
+| `direct-film` | 制片/导演主会话开工协议：新选题、排产单、按角色派子 agent、人工闸门与 GPU 串行车道、状态落文件 |
 
 ## Agents
 
@@ -32,10 +33,14 @@
 | `social-media-ops` | 自媒体视频运营：排期与时段建议、发布执行（B 站 / 小红书 / 抖音）、审核自查、封面、标签/话题、AI 内容声明、发布后数据复盘 | `biliup`、`publish-xhs`、`publish-douyin` | 用户级 `~/.claude/agent-memory/social-media-ops/`（链接自本仓库 `.claude/agent-memory/social-media-ops/`；仅平台经验与踩坑）；发布台账在用户目录 `~/.claude/social-media-ops/publish-ledger.tsv` |
 | `h3-image-worker` | 本地 H3 静图执行 worker：一次一张（T2I / Edit），preflight + 锚点验收后交付 | `gen-h3-image`、`verify-visual`、`ops-comfyui` | 用户级 `~/.claude/agent-memory/h3-image-worker/`（链接自本仓库副本；模型行为、踩坑与待验证） |
 | `h3-video-worker` | 本地 H3 视频执行 worker：按 shot spec 一次一镜，postflight 验收后交付 | `gen-h3-video`、`verify-visual`、`ops-comfyui` | 用户级 `~/.claude/agent-memory/h3-video-worker/`（链接自本仓库副本；镜头参数、踩坑与待验证） |
+| `screenwriter` | 编剧：把立项 brief 写成可拆镜的剧本与分集大纲（场次、时长估计、台词、画面动作、转场） | — | 无（状态写在项目 `script.md`） |
+| `shot-designer` | 分镜与提示词设计：写 `shot-list.md` 与每镜 shot spec + prompt，过 `shot.py plan`；不渲染 | `write-h3-prompt`、`verify-visual` | 无（状态写在 `shotlists/` 与 `shot-list.md`） |
+| `continuity-qc` | 场记与质检：独立复核已交付镜头、出联系表、维护连戏台账与否决理由；只读不生成 | `verify-visual` | 无（状态写在 `qc/` 与 `continuity.md`） |
+| `post-production` | 后期：按剪辑表合片、配音/音乐/字幕/后期字、调色颗粒、交付 `final/MANIFEST.md` | `ffmpeg-media` | 无（状态写在 `edit/` 与 `final/`） |
 
 ### Agent 记忆（user 级）
 
-三个 agent 都用 `memory: user`：记忆在 `~/.claude/agent-memory/<agent>/MEMORY.md`，同一台机器的所有项目共享；仓库里的 `.claude/agent-memory/<agent>/` 是跨机器同步的副本。每台机器安装后建一次目录链接：
+`social-media-ops`、`h3-image-worker`、`h3-video-worker` 三个 agent 用 `memory: user`：记忆在 `~/.claude/agent-memory/<agent>/MEMORY.md`，同一台机器的所有项目共享；仓库里的 `.claude/agent-memory/<agent>/` 是跨机器同步的副本。每台机器安装后建一次目录链接：
 
 ```bash
 # Windows（管理员或开启开发者模式；cmd）
@@ -49,12 +54,14 @@ ln -s "$PWD/.claude/agent-memory/<agent>" "$HOME/.claude/agent-memory/<agent>"
 
 没有 git 检出、只有插件缓存时，把仓库 `.claude/agent-memory/<agent>/MEMORY.md` 复制到 `~/.claude/agent-memory/<agent>/` 即可；需要跨机器同步时再回填仓库。
 
+剧组子 agent（`screenwriter`、`shot-designer`、`continuity-qc`、`post-production`）不设 agent 记忆：它们每次全新上下文开工，状态写在项目文件（排产单、剧本、分镜、台账、`qc/`、`edit/`、`final/`）里，由主会话按 `direct-film` 协议调度。
+
 ## Claude Code
 
 ```bash
 claude plugin marketplace add yobdcdoll/skills
 
-# 一次装齐十六个技能（插件名前缀 yobdcdoll-skills:）
+# 一次装齐十七个技能（插件名前缀 yobdcdoll-skills:）
 claude plugin install yobdcdoll-skills@skills
 
 # 或按需单独安装
@@ -74,6 +81,7 @@ claude plugin install gen-h3-image@skills
 claude plugin install gen-h3-video@skills
 claude plugin install verify-visual@skills
 claude plugin install ops-comfyui@skills
+claude plugin install direct-film@skills
 ```
 
 ## Codex
@@ -81,7 +89,7 @@ claude plugin install ops-comfyui@skills
 ```bash
 codex plugin marketplace add yobdcdoll/skills
 
-# 一次装齐十六个技能
+# 一次装齐十七个技能
 codex plugin add yobdcdoll-skills@skills
 
 # 或按需单独安装
@@ -101,6 +109,7 @@ codex plugin add gen-h3-image@skills
 codex plugin add gen-h3-video@skills
 codex plugin add verify-visual@skills
 codex plugin add ops-comfyui@skills
+codex plugin add direct-film@skills
 ```
 
 ## Cursor
