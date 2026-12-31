@@ -2,7 +2,7 @@
 name: gen-h3-video
 description: 按规格文件（shot spec）用本机 ComfyUI 的 MiniMax H3 生成并验收一个镜头视频：preflight → 提交渲染 → postflight（尺寸、时长、脸数、身份余弦、机位漂移）→ PASS 后复制交付。需要出一镜视频、重跑或复检一条镜头时使用；不负责写分镜/提示词、不负责全片剪辑。
 metadata:
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # gen-h3-video：本地 H3 镜头视频生成与验收
@@ -35,7 +35,8 @@ python <skill>/scripts/shot.py check --spec shotlists/shots/<project>/<shot>.jso
 python <skill>/scripts/qc_shot.py <clip.mp4> --name <shot>    # 运动/机位/音频三项目标检查
 ```
 
-- 默认工作流取自本技能 `assets/workflows/`（`minimax_h3_r2v.json` / `minimax_h3_i2v_continuation.json`）；spec 的 `workflow` 相对项目根解析，可覆盖。
+- 默认工作流取自本技能 `assets/workflows/`（`minimax_h3_r2v.json` / `minimax_h3_i2v_continuation.json`）；spec 的 `workflow` 相对项目根解析，项目根找不到时回落到 `assets/workflows/` 下的同名文件，可覆盖。
+- `assets/workflows/` 还提供 `minimax_h3_r2v_fasth3.json`（fast H3 r2v）、`minimax_h3_t2v.json` / `minimax_h3_t2v_12step.json` / `minimax_h3_t2v_and_last_png*.json`（文生视频与末帧衔接）、`minimax_h3_multiframe_reference.json`（多帧参考 r2v）；上游模板与 MiniMax 云 API 节点模板在 `references/workflow-templates/`（只作参考，不被 `shot.py` 直接调用）。
 - `--root` 指定项目根；`--server auto|keep|stop` 控制服务起停（默认 `auto`，见 `ops-comfyui`）。
 - 服务、串行锁、卡死判定与日志取证统一按 `ops-comfyui`，不要绕过 runner 手搭 ComfyUI 命令。
 - 按整个 bundle 安装（或与 `ops-comfyui` 同目录安装）；单技能安装时用 `OPS_COMFYUI_DIR` 指向 `ops-comfyui/scripts/`。

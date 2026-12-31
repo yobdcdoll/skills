@@ -657,10 +657,20 @@ def load_shotlist(path: str) -> dict:
 
 
 def resolve_in_root(path: str) -> str:
+    """Resolve a path against the project root, falling back to the H3 skill workflows."""
     if os.path.isabs(path) or os.path.exists(path):
         return path
     cand = layout.root() / path
-    return str(cand) if cand.exists() else path
+    if cand.exists():
+        return str(cand)
+    base = os.path.basename(path)
+    for skill in ("gen-h3-video", "gen-h3-image"):
+        scripts = machine.sibling_scripts(skill)
+        if scripts:
+            wf = scripts.parent / "assets" / "workflows" / base
+            if wf.is_file():
+                return str(wf)
+    return path
 
 
 def main(argv=None) -> int:

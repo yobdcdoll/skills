@@ -2,7 +2,7 @@
 name: gen-h3-image
 description: 用本机 ComfyUI 的 MiniMax H3 生成或编辑一张静图（T2I / Image Edit）：接受 brief 与 prompt 文件，按 4 MP 画布出图并做前置检查与锚点验收。需要出一张图、改一张参考图、或首次在机器上做 smoke 出图时使用；不适合视频、批量扩镜、换脸。
 metadata:
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # gen-h3-image：本地 H3 静图生成 / 编辑
@@ -60,6 +60,7 @@ python <skill>/scripts/comfy_image.py --workflow <skill>/assets/workflows/minima
 - 参考图**先裁成目标比例再上传**；身份参考用头肩 1:1 裁切（脸占约 40%）。
 - 纯色背景只用一张参考；**禁止同时两张 4 MP 参考**（会卡死/污染背景）；第二张参考先缩到短边约 832。
 - 所有工作流都强制关掉 Prompt Enhancer（runner 短路开关）；不要改工作流文件。
+- `assets/workflows/` 另有 `minimax_h3_t2i.json`（标准 H3 图像 T2I）；上游图像模板（含角色换装）、MiniMax 云 API 图像节点模板、Qwen-Image 2.1 与 2× 放大工作流在 `references/workflow-templates/`（只作参考）。
 - 4 MP 落点：3:4 1760×2368；2:3 1664×2496；1:1 2048×2048；21:9 3136×1344；9:16 1536×2720。
 
 ## 重试（先归因，再改一个变量）

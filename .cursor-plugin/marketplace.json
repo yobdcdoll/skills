@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Reusable agent skills for exam restoration, knowledge-point explainer videos, AI trending and Hacker News digests, Bilibili/Xiaohongshu/Douyin publishing, local MiniMax H3 image/video production and QC, and plugin releases.",
-    "version": "2.9.0"
+    "version": "2.9.1"
   },
   "plugins": [
     {
       "name": "yobdcdoll-skills",
       "source": "./",
       "description": "All sixteen skills bundled: exam restoration, explainer videos, digests, publishing, local H3 image/video production and QC, and plugin releases.",
-      "version": "2.9.0",
+      "version": "2.9.1",
       "author": {
         "name": "yobdcdoll"
       },
@@ -264,7 +264,7 @@
       "name": "ops-comfyui",
       "source": "./skills/ops-comfyui",
       "description": "Operate a local ComfyUI install: machine profile, doctor self-check, server lifecycle, serial lock, stuck detection and log evidence.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "yobdcdoll"
       },
@@ -284,7 +284,7 @@
       "name": "gen-h3-image",
       "source": "./skills/gen-h3-image",
       "description": "Generate or edit one still image with local MiniMax H3 on ComfyUI, with preflight checks and anchor-based acceptance.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "yobdcdoll"
       },
@@ -303,7 +303,7 @@
       "name": "gen-h3-video",
       "source": "./skills/gen-h3-video",
       "description": "Generate and postflight-check one shot video from a spec with local MiniMax H3 on ComfyUI.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "yobdcdoll"
       },

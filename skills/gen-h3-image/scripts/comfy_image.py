@@ -75,6 +75,8 @@ def main() -> int:
     ap.add_argument("--image", default=None, help="reference image for image-edit workflows")
     ap.add_argument("--image2", default=None,
                     help="second reference; wired as <Picture 2> on the H3 conditioning node")
+    ap.add_argument("--image3", default=None,
+                    help="third reference; wired as <Picture 3> on the H3 conditioning node")
     ap.add_argument("--seed", type=int, default=20251125)
     ap.add_argument("--aspect", default=None)
     ap.add_argument("--width", type=int, default=None)
@@ -99,6 +101,7 @@ def main() -> int:
     args.prompt_file = resolve_path(args.prompt_file)
     args.image = resolve_path(args.image)
     args.image2 = resolve_path(args.image2)
+    args.image3 = resolve_path(args.image3)
 
     # One job at a time: hold the queue lock for the whole session
     # (start server -> render -> stop server), so a second caller blocks here
@@ -165,6 +168,18 @@ def main() -> int:
         for k in conds:
             api[k]["inputs"]["images.image_2"] = [new_id, 0]
         print(f"reference image 2 {name2} -> <Picture 2>")
+
+    if args.image3:
+        name3 = cr.upload_image(args.image3)
+        conds = [k for k, v in api.items()
+                 if v["class_type"] == "MiniMaxH3ImageConditioning"]
+        if not conds:
+            raise SystemExit("--image3 needs a MiniMaxH3ImageConditioning node")
+        new_id = str(max(int(k) for k in api if k.isdigit()) + 101)
+        api[new_id] = {"class_type": "LoadImage", "inputs": {"image": name3}}
+        for k in conds:
+            api[k]["inputs"]["images.image_3"] = [new_id, 0]
+        print(f"reference image 3 {name3} -> <Picture 3>")
 
     for node in api.values():
         if node["class_type"] == "ResolutionSelector":

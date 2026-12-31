@@ -1,6 +1,6 @@
 {
   "name": "gen-h3-image",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Generate or edit one still image with local MiniMax H3 on ComfyUI, with preflight checks and anchor-based acceptance.",
   "author": {
     "name": "yobdcdoll",

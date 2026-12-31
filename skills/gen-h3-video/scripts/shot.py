@@ -47,12 +47,15 @@ def resolve_workflow(spec: dict, shot_type: str) -> Path:
     wf = spec.get("workflow")
     if wf:
         p = Path(wf)
-        if not p.is_absolute():
-            cand = layout.root() / p
-            p = cand if cand.exists() else p
-        if p.is_file():
-            return p
-        raise SystemExit(f"workflow not found: {wf}")
+        if p.is_absolute():
+            candidates = [p]
+        else:
+            candidates = [layout.root() / p, p, SKILL_DIR / "assets" / "workflows" / p.name]
+        for cand in candidates:
+            if cand.is_file():
+                return cand
+        raise SystemExit(
+            f"workflow not found: {wf} (looked in project root and {SKILL_DIR / 'assets' / 'workflows'})")
     return DEFAULT_WORKFLOWS[shot_type]
 
 
@@ -172,6 +175,8 @@ def postflight_cli(spec: dict, clip: Path) -> int:
     panel = panel_for(spec)
     if panel:
         cmd += ["--panel", panel]
+    if acc.get("front"):
+        cmd += ["--front", str(root / acc["front"])]
     aspect = d.get("aspect")
     if aspect:
         cmd += ["--aspect", f"{aspect[0]}:{aspect[1]}"]
@@ -187,6 +192,8 @@ def postflight_cli(spec: dict, clip: Path) -> int:
         cmd += ["--min-face-px", str(acc["min_face_px"])]
     if acc.get("faces_max") is not None:
         cmd += ["--max-faces", str(acc["faces_max"])]
+    if acc.get("moving_camera"):
+        cmd += ["--allow-camera-move"]
     json_out = layout.stage_dir(spec["project"], "qc") / "postflight" / f"{spec['shot']}.json"
     sheet = json_out.with_suffix(".jpg")
     json_out.parent.mkdir(parents=True, exist_ok=True)
@@ -215,6 +222,12 @@ def run_r2v(spec: dict, dry: bool) -> tuple[Path | None, bool]:
         return None, False
     version = int(spec.get("version", 1))
     dest = Path(str(layout.gen_dir(spec["project"], spec["shot"], version)))
+    layout.write_run(dest, tool="shot_r2v",
+                     workflow=spec.get("workflow") or "workflows/minimax_h3_r2v.json",
+                     shot=spec["shot"], version=version, seed=spec["seed"],
+                     width=spec["size"][0], height=spec["size"][1],
+                     seconds=spec.get("seconds"), prompt=prompt_of(spec),
+                     refs=[r["path"] for r in spec.get("refs", [])])
     if dry:
         dest.mkdir(parents=True, exist_ok=True)
         (dest / "api.json").write_text(json.dumps(api, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -245,13 +258,18 @@ def run_i2v(spec: dict, dry: bool) -> tuple[Path | None, bool]:
         "first_frame": spec["first_frame"],
         "prompt": prompt_of(spec),
     }
+    if spec.get("last_frame"):
+        shot["last_frame"] = spec["last_frame"]
     defaults = {"width": spec["size"][0], "height": spec["size"][1], "timeout_min": 45, "value": False}
     record = cr.run_shot(shot, defaults, wf, dry, spec["project"])
     if record.get("status") not in ("success", "dry"):
         return None, False
     version = int(spec.get("version", 1))
     dest = Path(str(layout.gen_dir(spec["project"], f"{spec['shot']}-{shot['shot']}", version)))
-    return latest_clip(dest), True
+    clip = latest_clip(dest)
+    if clip and spec.get("trim"):
+        clip = trim_clip(clip, spec["trim"], dest)
+    return clip, True
 
 
 def main() -> int:

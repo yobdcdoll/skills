@@ -2,7 +2,7 @@
 name: ops-comfyui
 description: 本机 ComfyUI 运维：读取机器档案、doctor 自检、服务起停、提交锁、卡死判定（任务状态 + GPU 占用 + 输出/日志三信号）与失败取证。运行本地 H3 生图/生视频前先确认机器可用；ComfyUI 疑似卡死、要起停服务或迁移到新机器时使用。
 metadata:
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # ops-comfyui：本机 ComfyUI 运维

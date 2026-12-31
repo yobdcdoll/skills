@@ -190,6 +190,8 @@ def main() -> int:
     ap.add_argument("--min-width", type=int, default=None)
     ap.add_argument("--min-face-px", type=int, default=None)
     ap.add_argument("--static-roi", default=None, help="x0,y0,x1,y1 fractions of a static region for the camera check")
+    ap.add_argument("--allow-camera-move", action="store_true",
+                    help="skip the camera-drift check for a shot whose camera move is intended")
     ap.add_argument("--reflection-roi", default=None, help="x0,y0,x1,y1 fractions where a glass reflection is allowed")
     args = ap.parse_args()
     layout.set_root(args.root)
@@ -303,7 +305,9 @@ def main() -> int:
                 f"(threshold {need} px); declare a panel or keep the face smaller")
 
     motion = None
-    if args.static_roi:
+    if args.allow_camera_move:
+        notes.append("camera check skipped: intended moving-camera shot")
+    elif args.static_roi:
         shift = static_shift(clip, args.static_roi)
         if shift:
             if shift["px"] > rules["camera_drift_px"]:
@@ -314,11 +318,11 @@ def main() -> int:
             motion = {"camera_drift_px": shift["px"]}
         else:
             notes.append("static ROI measurement failed; falling back to check_motion")
-    if motion is None:
+    if motion is None and not args.allow_camera_move:
         motion = check_motion(clip)
         if motion:
             if motion.get("camera_drift_px", 0) > rules["camera_drift_px"]:
-                fails.append(f"camera drift {motion['camera_drift_px']:.2f} px > {rules['camera_drift_px']}")
+                fails.append(f"camera drift {motion.get('camera_drift_px', 0):.2f} px > {rules['camera_drift_px']}")
         else:
             notes.append("check_motion unavailable; camera drift not verified")
 
